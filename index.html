@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menucha Shabbos siddur</title>
+<meta name="claude:search" content="A calm online siddur for Shabbos, with every prayer laid out in order from Friday candle lighting to Havdalah. People pick a nusach (Sefard, Ashkenaz or Edot HaMizrach) and read the full Hebrew text with nikud in large, relaxed type, opening prayers one at a time. It looks like a candlelit Friday night table in deep wine and gold. Also a Shabbat prayer book, tefillos site, or Jewish prayer website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#2a1220;--panel:#36192a;--line:#4d2a3c;--ink:#f6ecdf;--soft:#cdb8ae;--gold:#f5c45e;--wine:#7a1f3d;--fs:26px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+.he{font-family:"Frank Ruhl Libre","Times New Roman",serif}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+body>nav{position:sticky;top:0;z-index:5;background:rgba(42,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body>nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+body>nav b{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:22px}
+body>nav b span{color:var(--gold)}
+body>nav a{color:var(--soft);text-decoration:none;padding:10px 4px;font-size:15px}
+body>nav a:hover{color:var(--ink)}
+.tabs{display:flex;gap:4px;margin-inline-start:auto}
+.tabs a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:16px;white-space:nowrap}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-selected=true]{background:var(--gold);color:#2a1220;font-weight:600}
+@media(max-width:1000px){body>nav .wrap{row-gap:6px}.tabs{order:3;width:100%;margin:0;justify-content:space-between}.tabs a{justify-content:center;padding:0 16px;font-size:16px}}
+@media(max-width:700px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs a{padding:0 8px;font-size:15px}}
+.lang{margin-inline-start:auto;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:none;padding:0 16px;color:var(--gold);font-size:15px}
+.lang:hover{background:var(--gold);color:#2a1220}
+body{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:17px}
+summary .en small{font-size:15px}
+</style>
+<nav><div class="wrap"><b>Menucha <span class="he">מנוחה</span></b><div class="tabs" id="tabs" role="tablist"></div><button type="button" id="lang" class="lang">English</button></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5.5vw,52px)}
+.hero p{color:var(--soft);font-size:17px;max-width:34em}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.start{display:inline-block;margin-top:18px;background:var(--gold);color:#2a1220;font-weight:600;padding:13px 22px;border-radius:999px;text-decoration:none}
+.flame{transform-origin:50% 100%;animation:flick 3.2s ease-in-out infinite}
+.flame.b{animation-delay:-1.4s}
+.halo{animation:breathe 4s ease-in-out infinite}
+@keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.94,1.06)}}
+@keyframes breathe{0%,100%{opacity:.55}50%{opacity:.8}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{order:-1}}
+</style>
+<header class="band"><div class="wrap hero">
+<div>
+<h1 data-t="h1">Shabbos, one quiet page at a time</h1>
+<p data-t="intro">Every tefillah of Shabbos in order, with full nikud, in Sefard, Ashkenaz or Edot HaMizrach, from lighting candles on Friday to Havdalah on Saturday night. Open a prayer when you reach it, read slowly, and close it when you're done.</p>
+<a class="start" href="#erev" data-t="start">Begin with candle lighting</a>
+</div>
+<svg viewBox="0 0 600 440" role="img" aria-label="Two Shabbos candles, a kiddush cup and covered challah on a table by a window at dusk">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d4a"/><stop offset="1" stop-color="#c8665a"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+<linearGradient id="silver" x1="0" x2="1"><stop offset="0" stop-color="#e9e2da"/><stop offset="1" stop-color="#9c8f88"/></linearGradient>
+<linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2346"/><stop offset="1" stop-color="#5a0f26"/></linearGradient>
+</defs>
+<rect width="600" height="440" fill="#36192a"/>
+<rect x="60" y="30" width="230" height="250" rx="115" fill="url(#sky)"/>
+<circle cx="220" cy="90" r="4" fill="#fff4d6" opacity=".8"/><circle cx="130" cy="70" r="2.5" fill="#fff4d6" opacity=".7"/><circle cx="250" cy="150" r="2" fill="#fff4d6" opacity=".6"/>
+<path d="M60 230 Q120 200 175 225 T290 215 V280 H60Z" fill="#4a2340" opacity=".9"/>
+<rect x="170" y="30" width="6" height="250" fill="#2a1220"/><rect x="60" y="150" width="230" height="6" fill="#2a1220"/>
+<rect x="0" y="300" width="600" height="140" fill="#f3e9dc"/>
+<rect x="0" y="300" width="600" height="10" fill="#dccdbb"/>
+<ellipse cx="380" cy="120" rx="150" ry="150" fill="url(#glow)" class="halo"/>
+<g><rect x="338" y="120" width="22" height="150" rx="3" fill="#fbf6ee"/><rect x="352" y="120" width="8" height="150" fill="#e6dccd"/>
+<path d="M330 270 h38 l-6 18 h-26z" fill="url(#silver)"/><rect x="322" y="288" width="54" height="10" rx="3" fill="url(#silver)"/>
+<path class="flame" d="M349 120 C338 104 343 86 349 72 C355 86 360 104 349 120Z" fill="#ffd166"/><path d="M349 118 C345 110 346 100 349 94 C352 100 353 110 349 118Z" fill="#fff6d8"/></g>
+<g><rect x="408" y="120" width="22" height="150" rx="3" fill="#fbf6ee"/><rect x="422" y="120" width="8" height="150" fill="#e6dccd"/>
+<path d="M400 270 h38 l-6 18 h-26z" fill="url(#silver)"/><rect x="392" y="288" width="54" height="10" rx="3" fill="url(#silver)"/>
+<path class="flame b" d="M419 120 C408 104 413 86 419 72 C425 86 430 104 419 120Z" fill="#ffd166"/><path d="M419 118 C415 110 416 100 419 94 C422 100 423 110 419 118Z" fill="#fff6d8"/></g>
+<ellipse cx="510" cy="398" rx="42" ry="7" fill="#c9b8a4"/>
+<path d="M478 300 h64 c0 46 -14 66 -32 70 c-18 -4 -32 -24 -32 -70z" fill="url(#silver)"/>
+<path d="M482 308 h56 c-2 34 -12 50 -28 54 c-16 -4 -26 -20 -28 -54z" fill="url(#wine)"/>
+<rect x="505" y="370" width="10" height="22" fill="#a8998f"/><ellipse cx="510" cy="394" rx="26" ry="6" fill="url(#silver)"/>
+<ellipse cx="170" cy="412" rx="140" ry="12" fill="#c9b8a4"/>
+<path d="M40 408 C40 350 90 330 170 330 C250 330 300 350 300 408Z" fill="#6d1a36"/>
+<path d="M40 408 C40 350 90 330 170 330 C250 330 300 350 300 408Z" fill="none" stroke="#f5c45e" stroke-width="3" stroke-dasharray="2 7"/>
+<path d="M70 400 C80 370 120 356 170 356 C220 356 260 370 270 400" fill="none" stroke="#f5c45e" stroke-width="1.5" opacity=".7"/>
+<text x="170" y="392" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="26" fill="#f5c45e">שבת קודש</text>
+</svg>
+</div></header>
+
+<style>
+.flow{background:var(--panel);border-block:1px solid var(--line)}
+.flow .wrap{display:grid;gap:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.loading{color:var(--soft);margin:0}
+.nusach{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--soft);font-size:15px}
+.nusach>span{margin-inline-end:6px}
+.nusach button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 18px;font-size:16px}
+.nusach button .he{font-size:17px}
+.nusach button b{font-weight:400}
+.nusach button[aria-checked=true]{background:var(--gold);border-color:var(--gold);color:#2a1220}
+
+.nusach button:hover{border-color:var(--gold)}
+.step{padding:18px 20px;border-radius:14px;background:var(--bg);text-decoration:none;color:var(--ink);display:block}
+.step:hover{background:#3f1d30}
+.step small{color:var(--gold);font-size:14px}
+.step h3{font-size:26px;margin:6px 0}
+.step p{margin:0;color:var(--soft);font-size:15px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft);font-size:15px}
+.controls button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 16px}
+.controls button:hover{border-color:var(--gold)}
+.controls output{min-width:3.2em;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+#services{zoom:var(--z,1)}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="band flow"><div class="wrap" id="steps"></div></section>
+
+<style>
+.svc{border-bottom:1px solid var(--line)}
+.svc>.wrap>header{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.svc h2{font-size:clamp(32px,4.5vw,46px)}
+.svc>.wrap>header .he{font-size:clamp(28px,4vw,40px);color:var(--gold)}
+.svc .when{color:var(--soft);margin:6px 0 0;max-width:40em}
+.grp{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.grp>summary{padding:18px 20px;min-height:64px;justify-content:flex-start}
+.grp>summary .gn{margin-inline-end:auto}
+.grp>summary .gn{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:clamp(22px,3vw,28px);font-weight:500;line-height:1.15}
+.grp>summary .gn small{display:block;font-family:Figtree,system-ui,sans-serif;font-size:14px;color:var(--soft);margin-top:4px}
+.grp>summary .gn small{font-family:inherit;font-size:15px}
+.grp>summary .he{font-size:clamp(22px,3vw,28px)}
+.grp>summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);margin:0 4px 6px;transition:transform .2s}
+.grp[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.grp[open]>summary{border-bottom:1px solid var(--line)}
+.grp>summary:hover .gn{color:var(--gold)}
+.inner{padding:4px 20px 12px}
+.inner details:last-child{border-bottom:0}
+.jump{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.jump a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px}
+.jump a:hover{border-color:var(--gold)}
+.inner details{border-bottom:1px solid var(--line)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 4px;cursor:pointer;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary .en{font-size:18px;font-weight:500}
+summary .en small{display:block;color:var(--soft);font-weight:400;font-size:14px}
+summary .he{font-size:23px;color:var(--gold);text-align:right}
+summary:hover .en{color:var(--gold)}
+.body{padding:4px 4px 28px}
+.text{direction:rtl;text-align:right;font-family:"Frank Ruhl Libre","Times New Roman",serif;font-size:var(--fs);line-height:1.85;max-width:40em;margin-left:auto}
+.text p{margin:0 0 .6em}
+.text small{font-family:"Frank Ruhl Libre",serif;font-size:.66em;color:var(--soft);line-height:1.5}
+:root[lang=en] .text small{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;margin:.2em 0}
+.text b{color:#fff3d6;font-weight:700}
+.text h4{font-weight:500;color:var(--gold);font-size:.85em;margin:1.2em 0 .4em}
+.text h4.l1{font-size:.75em}
+.text h4.l2{font-size:.7em;color:var(--soft)}
+.close{display:block;margin:12px 0 0 auto;min-height:44px;border-radius:999px;border:1px solid var(--line);background:none;padding:0 18px;color:var(--soft)}
+</style>
+<main id="services"></main>
+
+<style>
+footer{color:var(--soft);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer p{margin:0;max-width:44em}
+footer .he{color:var(--gold);font-size:26px}
+</style>
+<footer class="band"><div class="wrap">
+<p data-t="foot">Hebrew text from Sefaria&rsquo;s <a href="https://www.sefaria.org/texts/Liturgy" style="color:var(--gold)">siddurim</a> (Siddur Ashkenaz, Siddur Sefard and Siddur Edot HaMizrach), which draw on Torat Emet, Da&rsquo;at and the Metsudah siddur. Customs differ even within a nusach, so follow your own siddur and rav where they differ.</p>
+<span class="he">שבת שלום</span>
+</div></footer>
+
+<script>
+{
+const root = document.documentElement;
+const steps = document.getElementById("steps");
+const main = document.getElementById("services");
+const NUSACH = [
+  {id: "sefard", en: "Sefard", he: "ספרד", file: "texts-sefard.json"},
+  {id: "ashkenaz", en: "Ashkenaz", he: "אשכנז", file: "texts-ashkenaz.json"},
+  {id: "edot", en: "Edot HaMizrach", he: "עדות המזרח", file: "texts-edot.json"}
+];
+const T = {
+  en: {
+    erev: "Friday night", day: "Shabbos day", motzei: "Motzei Shabbos",
+    h1: "A peaceful siddur for holy Shabbos",
+    intro: "All the tefillos of holy Shabbos, in order and with full nikud, in Nusach Sefard, Ashkenaz or Edot HaMizrach. From lighting candles on Friday to Havdalah on Motzei Shabbos. Open a tefillah when you reach it, daven with a settled mind, and close it when you're done.",
+    start: "Begin with candle lighting",
+    foot: document.querySelector("[data-t=foot]").innerHTML,
+    nusach: "Nusach", size: "Text size", closeall: "Reset", close: "Close", other: "אידיש",
+    prayers: n => n === 1 ? "1 prayer" : n + " prayers",
+    opening: (n, kb) => `Opening the ${n} siddur… ${kb} KB`,
+    failed: "The prayers didn't load. Please refresh the page."
+  },
+  yi: {
+    erev: "פרייטאג צו נאכטס", day: "שבת בייטאג", motzei: "מוצאי שבת קודש",
+    h1: "א געשמאקער סידור פאר שבת קודש",
+    intro: "די גאנצע תפילות פון שבת קודש, אלעס לויטן סדר מיט נקודות, אין נוסח ספרד, אשכנז אדער עדות המזרח. פון ליכט בענטשן ערב שבת ביז הבדלה מוצאי שבת. עפנט א תפילה ווען איר האלט דארט, דאווענט מיט ישוב הדעת, און מאכט זי צו ווען איר זענט פארטיג.",
+    start: "הייבט אן מיט ליכט בענטשן",
+    foot: "דער נוסח התפילה איז גענומען פון ספריא׳ס <a href=\"https://www.sefaria.org/texts/Liturgy\" style=\"color:var(--gold)\">סידורים</a> (סידור ספרד, סידור אשכנז און סידור עדות המזרח), וואס זענען צוזאמגעשטעלט פון תורת אמת, דעת און סידור מצודה. מנהגים זענען נישט גלייך אפילו אין איין נוסח, טוט דעריבער ווי אין אייער אייגענעם סידור און ווי דער רב זאגט.",
+    nusach: "נוסח", size: "גרייס פון די אותיות", closeall: "צוריקשטעלן", close: "מאך צו", other: "English",
+    prayers: n => n === 1 ? "1 תפילה" : n + " תפילות",
+    opening: (n, kb) => `מען עפנט דעם סידור ${n}… ${kb} KB`,
+    failed: "די תפילות זענען נישט אראפגעקומען. ביטע לאדט איבער די בלאט."
+  }
+};
+const YI = {
+  "Friday night": "פרייטאג צו נאכטס", "Shabbos day": "שבת בייטאג", "Motzei Shabbos": "מוצאי שבת קודש",
+  "From candle lighting before sunset, through Kabbalat Shabbat and Maariv, to the Friday night meal.": "פון ליכט בענטשן פאר שקיעה, דורך קבלת שבת און מעריב, ביז דער סעודה פרייטאג צו נאכטס.",
+  "Shacharit, the Torah reading and Musaf in the morning; Kiddush and the meal; Mincha and the third meal in the afternoon.": "שחרית, קריאת התורה און מוסף אינדערפרי; קידוש און די סעודה; מנחה און שלש סעודות פארנאכט.",
+  "After nightfall on Saturday: Maariv, then Havdalah.": "מוצאי שבת נאך צאת הכוכבים: מעריב, און דערנאך מאכט מען הבדלה.",
+  "After nightfall on Saturday: Maariv with Atah Chonantanu, then Havdalah.": "מוצאי שבת נאך צאת הכוכבים: מעריב מיט אתה חוננתנו, און דערנאך מאכט מען הבדלה.",
+  "Candle lighting": "ליכט בענטשן", "Kabbalat Shabbat": "קבלת שבת", "Maariv": "מעריב", "Arvit": "ערבית",
+  "At the table": "ביים טיש", "Morning blessings": "ברכות השחר", "Pesukei Dezimra": "פסוקי דזמרה",
+  "Shacharit": "שחרית", "Musaf": "מוסף", "The daytime meal": "די סעודה שבת בייטאג", "Mincha": "מנחה",
+  "Seudah shlishit": "שלש סעודות", "Havdalah": "הבדלה",
+  "About 18 minutes before sunset": "בערך 18 מינוט פאר שקיעה",
+  "Grace after meals, with Retzei for Shabbos": "בענטשן נאכן עסן, מיט רצה",
+  "Grace after meals, with Retzei for Shabbat": "בענטשן נאכן עסן, מיט רצה",
+  "Psalms, Lecha Dodi and Mizmor Shir": "תהלים, לכה דודי און מזמור שיר ליום השבת",
+  "Song of Songs, read before Kabbalat Shabbat": "שיר השירים, פאר קבלת שבת",
+  "The additional Amidah and what follows": "שמונה עשרה פון מוסף, און וואס מען זאגט נאכדעם",
+  "Songs for the third meal": "זמירות פאר שלש סעודות",
+  "Wine, spices and a braided candle": "וויין, בשמים און א הבדלה ליכט",
+  "With Ashrei and Uva Letzion": "מיט אשרי און ובא לציון"
+};
+let lang = "yi";
+try { lang = localStorage.getItem("menucha-lang") || lang; } catch (e) {}
+if (!T[lang]) lang = "yi";
+const EN = {"Additions for Motza'ei Shabbat": "Additions for Motzei Shabbos", "Akedah": "Akeidah", "Alenu": "Aleinu", "Amida": "Shemoneh Esrei", "Amidah": "Shemoneh Esrei", "Announcement of Fast": "Announcing a fast", "Arvit": "Maariv", "Atkenu Seudata": "Askinu Seudasa", "Atkinu": "Askinu Seudasa", "Atkinu Seudata": "Askinu Seudasa", "Av HaRachamim": "Av Harachamim", "B'raita d'Rabi Yishmael": "Baraisa of Rabbi Yishmael", "BaHaB Blessing": "Blessing for the BaHaB fasts", "Bar Mitzva": "Bar mitzvah", "Barukh She'amar": "Baruch She'amar", "Baruch Hashem": "Baruch Hashem Le'olam", "Benei Heichala": "Bnei Heichala", "Birkat HaChodesh": "Blessing the new month", "Blessing of New Month": "Blessing the new month", "Birkat Hamazon": "Birkas Hamazon", "Blessing of Children": "Blessing the children", "Blessing the Children": "Blessing the children", "Blessings of the Shema": "Shema and its blessings", "Shema & Blessings": "Shema and its blessings", "The Shema": "Shema and its blessings", "Blessings on Torah": "Birchos HaTorah", "Torah Blessings": "Birchos HaTorah", "Blessings on Torah Reading": "Blessings on the Torah reading", "Communal Prayers": "Prayers for the community", "Daytime Meal": "The daytime meal", "Eishet Chayil": "Eishes Chayil", "Eshet Chayil": "Eishes Chayil", "Eshet Hayil": "Eishes Chayil", "Elokai Neshama": "Elokai Neshamah", "First Meal": "The first meal", "Fourth Meal": "Melaveh Malkah", "HaGomel": "Birchas Hagomel", "Thanksgiving Blessing": "Birchas Hagomel", "Haftarah Blessings": "Haftarah blessings", "Hagbahah": "Hagbah", "Havdala": "Havdalah", "Incense Offering": "Pitum Haketores", "Pitum Haketoret": "Pitum Haketores", "Introductory Prayers": "Opening prayers", "Kabbalat Shabbat": "Kabbalas Shabbos", "Kaddish DeRabbanan": "Kaddish Derabbanan", "Kiddusha Rabba": "Daytime Kiddush", "Shabbat Day Kiddush": "Daytime Kiddush", "Shabbat Eve Kiddush": "Friday night Kiddush", "Lekha Dodi": "Lecha Dodi", "Lechem HaPanim": "Lechem Hapanim", "Magen Avot": "Magen Avos", "Melava Malka Zemirot": "Melaveh Malkah zemiros", "Mi Sheberach": "Mi Shebeirach", "Mizmor Shir L'Yom HaShabbat": "Mizmor Shir Leyom Hashabbos", "Mizmor Shir Chanukat Habayit": "Mizmor Shir Chanukas Habayis", "Morning Blessings": "Birchos Hashachar", "Morning blessings": "Birchos Hashachar", "Morning Prayer": "Morning prayers", "Motzaei Shabbat": "Motzei Shabbos", "Motzaei Shabbat Prayers": "Prayers for Motzei Shabbos", "Motzei Shabbat Songs": "Motzei Shabbos songs", "Musaf": "Mussaf", "Netilat Yadayim": "Netilas Yadayim", "Nishmat": "Nishmas", "Nishmat Kol Chai": "Nishmas", "Offerings": "Korbanos", "Korbanot": "Korbanos", "Order of Talit": "Tallis", "Tallit": "Tallis", "Pesukei D'Zimra": "Pesukei Dezimra", "Petichat Eliyahu": "Pasach Eliyahu", "Pirkei Avot": "Pirkei Avos", "Prayer for Deceased": "For the departed", "Prayer for Mother after Chilbirth": "For a mother after childbirth", "Prayer for Oleh": "For one called to the Torah", "Prayer for Sick": "For the sick", "Psalm 130 (Shabbat Shuva)": "Psalm 130 (Shabbos Shuvah)", "Psalms for Shabbat": "Psalms for Shabbos", "Returning Sefer to Aron": "Returning the Torah", "Ribon Kol HaOlamim": "Ribon Kol Ha'olamim", "Seder Tikunei Shabbat": "Seder Tikunei Shabbos", "Sefirat HaOmer": "Sefiras Ha'omer", "Seudah shlishit": "Shalosh Seudos", "Shabbat Chatan": "Shabbos chasan", "Shabbat Torah Reading": "Torah reading", "Torah Reading": "Torah reading", "Shacharit": "Shacharis", "Shalom Alekhem": "Shalom Aleichem", "Shirat HaYam": "Az Yashir", "Song of the Day": "Shir shel yom", "Songs for Shabbat": "Zemiros", "Zemirot": "Zemiros", "Zemirot for Shabbat Evening": "Zemiros", "Zemirot for Second Meal": "Zemiros", "Sovereignty of Heaven": "Accepting Heaven's kingship", "Tzidkatkhah Tzedek": "Tzidkas'cha", "Tzitzit": "Tzitzis", "Upon Entering Synagogue": "On entering shul", "Uva LeSion": "Uva Letziyon", "Uva Letzion": "Uva Letziyon", "Vay'chulu": "Vayechulu", "Zeved HaBat": "Zeved habas", "Kaddish Shalem": "Kaddish Shalem", "Hashem Malach": "Hashem Malach", "From candle lighting before sunset, through Kabbalat Shabbat and Maariv, to the Friday night meal.": "From candle lighting before sunset, through Kabbalas Shabbos and Maariv, to the Friday night meal.", "After nightfall on Saturday: Maariv with Atah Chonantanu, then Havdalah.": "After nightfall on Motzei Shabbos: Maariv with Atah Chonantanu, then Havdalah.", "After nightfall on Saturday: Maariv, then Havdalah.": "After nightfall on Motzei Shabbos: Maariv, then Havdalah.", "Grace after meals, with Retzei for Shabbos": "Bentching after the meal, with Retzei", "Grace after meals, with Retzei for Shabbat": "Bentching after the meal, with Retzei", "Song of Songs, read before Kabbalat Shabbat": "Shir Hashirim, before Kabbalas Shabbos", "The additional Amidah and what follows": "Shemoneh Esrei of Mussaf, and what follows", "Songs for the third meal": "Zemiros for Shalosh Seudos", "With Ashrei and Uva Letzion": "With Ashrei and Uva Letziyon", "Wine, spices and a braided candle": "Wine, besamim and a Havdalah candle", "Psalms, Lecha Dodi and Mizmor Shir": "Tehillim, Lecha Dodi and Mizmor Shir"};
+const tr = s => lang === "yi" ? (YI[s] || s) : (EN[s] || s);
+const cache = {};
+let data = [], cur = "sefard", zoom = 1;
+try { cur = localStorage.getItem("menucha-nusach-v2") || cur; zoom = +localStorage.getItem("menucha-zoom") || zoom; } catch (e) {}
+if (!NUSACH.some(n => n.id === cur)) cur = "sefard";
+
+let NOTES = {};
+const notesReady = fetch("notes.json").then(r => r.json()).then(j => { NOTES = j; }).catch(() => {});
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const note = l => l.replace(/<small>([\s\S]*?)<\/small>/g, (m, inner) => {
+  const t = NOTES[inner.replace(/<[^>]+>/g, "").trim()];
+  return t ? `<small>${esc(t[lang === "yi" ? 0 : 1])}</small>` : m;
+});
+const body = it => it.blocks.map(b => b.h
+  ? `<h4 class="l${b.lvl}">${b.he || b.h}</h4>`
+  : b.lines.map(l => `<p>${note(l)}</p>`).join("")).join("");
+
+steps.innerHTML = `<div class="nusach" role="radiogroup" aria-label="Nusach">
+  <span id="t-nusach"></span>${NUSACH.map(n => `<button type="button" role="radio" id="n-${n.id}" data-n="${n.id}" aria-checked="${n.id === cur}"><b class="n-en">${n.en}</b> <span class="he" lang="he">${n.he}</span></button>`).join("")}
+</div>
+<p class="loading" id="loading">Opening the siddur…</p>
+<div class="controls" role="group" aria-label="Reading controls"><span id="t-size"></span> <button id="smaller" dir="ltr" aria-label="Smaller text">A−</button><output id="pct" dir="ltr" aria-live="polite">100%</output><button id="bigger" dir="ltr" aria-label="Larger text">A+</button><button id="closeall"></button></div>`;
+const msg = document.getElementById("loading"), tabs = document.getElementById("tabs");
+const VIEWS = [
+  {id: "erev", en: "Friday night", yi: "פרייטאג צו נאכטס", from: 0},
+  {id: "morning", en: "Shabbos morning", yi: "שבת אינדערפרי", from: 1, keep: g => !["Mincha", "Seudah shlishit"].includes(g.en),
+   when: "Shacharis, the Torah reading and Mussaf; then Kiddush and the meal.", ywhen: "שחרית, קריאת התורה און מוסף; דערנאך קידוש און די סעודה."},
+  {id: "afternoon", en: "Shabbos afternoon", yi: "שבת נאכמיטאג", from: 1, keep: g => ["Mincha", "Seudah shlishit"].includes(g.en),
+   when: "Mincha, then Shalosh Seudos as Shabbos goes out.", ywhen: "מנחה, און דערנאך שלש סעודות ביז שבת גייט ארויס."},
+  {id: "motzei", en: "Motzei Shabbos", yi: "מוצאי שבת קודש", from: 2}
+];
+let view = "erev";
+const hashView = () => { const id = location.hash.slice(1).split("-")[0]; return VIEWS.some(v => v.id === id) ? id : null; };
+view = hashView() || view;
+const part = v => {
+  const s = data[v.from];
+  return {id: v.id, en: v.en, name: lang === "yi" ? v.yi : v.en, he: s.he,
+    when: v.when ? (lang === "yi" ? v.ywhen : v.when) : tr(s.when),
+    groups: s.groups.map((g, gi) => ({g, k: v.from + "." + gi})).filter(x => !v.keep || v.keep(x.g))};
+};
+
+function render() {
+  tabs.innerHTML = VIEWS.map(v => `<a href="#${v.id}" role="tab" aria-selected="${v.id === view}">${lang === "yi" ? v.yi : v.en}</a>`).join("");
+  const s = part(VIEWS.find(v => v.id === view));
+  main.innerHTML = `
+<section class="band svc" id="${s.id}"><div class="wrap">
+ <header><div><h2>${s.name}</h2><p class="when">${s.when}</p></div></header>
+ ${s.groups.map(({g, k}, gi) => `<details class="grp" id="${s.id}-${gi}">
+  <summary><span class="gn">${tr(g.en)}<small>${T[lang].prayers(g.items.length)}</small></span></summary>
+  <div class="inner">
+  ${g.items.map((it, ii) => `<details data-k="${k}.${ii}">
+   <summary><span class="en">${lang === "yi" ? (it.he || it.en) : tr(it.en)}${it.sub ? `<small>${tr(it.sub)}</small>` : ""}</span></summary>
+   <div class="body"></div>
+  </details>`).join("")}
+  </div>
+ </details>`).join("")}
+</div></section>`;
+}
+
+async function load(id) {
+  const n = NUSACH.find(x => x.id === id);
+  NUSACH.forEach(x => document.getElementById("n-" + x.id).setAttribute("aria-checked", x.id === id));
+  try { localStorage.setItem("menucha-nusach-v2", id); } catch (e) {}
+  cur = id;
+  if (!cache[id]) {
+    msg.hidden = false;
+    try {
+      const r = await fetch(n.file);
+      if (!r.ok) throw new Error(r.status);
+      const reader = r.body.getReader(), parts = [];
+      let got = 0;
+      for (;;) {
+        const {done, value} = await reader.read();
+        if (done) break;
+        parts.push(value); got += value.length;
+        msg.textContent = T[lang].opening(lang === "yi" ? n.he : n.en, Math.round(got / 1024));
+      }
+      cache[id] = JSON.parse(await new Blob(parts).text());
+    } catch (e) {
+      msg.textContent = T[lang].failed;
+      return;
+    }
+  }
+  if (cur !== id) return;
+  msg.hidden = true;
+  data = cache[id];
+  render();
+}
+
+steps.addEventListener("click", e => {
+  const b = e.target.closest("[data-n]");
+  if (b && b.dataset.n !== cur) load(b.dataset.n);
+});
+main.addEventListener("toggle", e => {
+  const d = e.target;
+  if (d.matches(".grp")) {
+    const kids = d.querySelectorAll(".inner details");
+    if (d.open && kids.length === 1) kids[0].open = true;
+    return;
+  }
+  if (!d.open || d.dataset.done) return;
+  const [a, b, c] = d.dataset.k.split(".").map(Number);
+  d.querySelector(".body").innerHTML = `<div class="text" lang="he">${body(data[a].groups[b].items[c])}</div><button class="close" type="button">${T[lang].close}</button>`;
+  d.dataset.done = 1;
+}, true);
+const openTo = id => {
+  const v = hashView();
+  if (v && v !== view && data.length) { view = v; render(); }
+  const t = id && document.getElementById(id);
+  if (!t) return;
+  if (t.matches(".grp")) t.open = true;
+  t.scrollIntoView();
+};
+main.addEventListener("click", e => {
+  if (!e.target.matches(".close")) return;
+  const d = e.target.closest("details");
+  d.open = false;
+  d.querySelector("summary").scrollIntoView({block: "nearest"});
+});
+
+const setZoom = z => {
+  zoom = Math.round(Math.min(1.6, Math.max(0.8, z)) * 10) / 10;
+  root.style.setProperty("--z", zoom);
+  document.getElementById("pct").textContent = Math.round(zoom * 100) + "%";
+  try { localStorage.setItem("menucha-zoom", zoom); } catch (e) {}
+};
+setZoom(zoom);
+document.getElementById("smaller").onclick = () => setZoom(zoom - 0.1);
+document.getElementById("bigger").onclick = () => setZoom(zoom + 0.1);
+document.getElementById("closeall").onclick = () => {
+  setZoom(1);
+  main.querySelectorAll("details[open]").forEach(d => d.open = false);
+  scrollTo(0, 0);
+};
+
+function setLang(l) {
+  lang = l;
+  try { localStorage.setItem("menucha-lang", l); } catch (e) {}
+  root.lang = l === "yi" ? "yi" : "en";
+  root.dir = l === "yi" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[l][e.dataset.t]);
+  document.getElementById("t-nusach").textContent = T[l].nusach;
+  document.getElementById("t-size").textContent = T[l].size;
+  document.getElementById("closeall").textContent = T[l].closeall;
+  document.getElementById("lang").textContent = T[l].other;
+  document.querySelectorAll(".n-en").forEach(e => e.hidden = l === "yi");
+  document.querySelectorAll(".nusach .he").forEach(e => e.hidden = l !== "yi");
+  if (data.length) render();
+}
+document.getElementById("lang").onclick = () => setLang(lang === "yi" ? "en" : "yi");
+setLang(lang);
+const topbar = document.querySelector("body>nav");
+const pin = () => {
+  const small = innerWidth <= 1000;
+  const off = small ? tabs.offsetTop - 6 : 0;
+  topbar.style.top = -off + "px";
+  root.style.scrollPaddingTop = (topbar.offsetHeight - off + 8) + "px";
+};
+addEventListener("resize", pin);
+new ResizeObserver(pin).observe(topbar);
+Promise.all([load(cur), notesReady]).then(() => { const id = location.hash.slice(1); if (id && id !== view) document.getElementById(id)?.scrollIntoView(); });
+addEventListener("hashchange", () => openTo(location.hash.slice(1)));
+}
+</script>
+</body>
+</html>
