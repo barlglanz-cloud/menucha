@@ -2,7 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מנוחה">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <title>Menucha Shabbos siddur</title>
 <meta name="claude:search" content="A calm online siddur for Shabbos, with every prayer laid out in order from Friday candle lighting to Havdalah. People pick a nusach (Sefard, Ashkenaz or Edot HaMizrach) and read the full Hebrew text with nikud in large, relaxed type, opening prayers one at a time. It looks like a candlelit Friday night table in deep wine and gold. Also a Shabbat prayer book, tefillos site, or Jewish prayer website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -24,40 +32,91 @@ button{font:inherit;color:inherit;cursor:pointer}
 <body>
 
 <style>
-body>nav{position:sticky;top:0;z-index:5;background:rgba(42,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+body>nav{position:sticky;top:0;z-index:5;padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);background:rgba(42,18,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 body>nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
 body>nav b{font-family:"Frank Ruhl Libre",serif;font-weight:500;font-size:22px}
 body>nav b span{color:var(--gold)}
 body>nav a{color:var(--soft);text-decoration:none;padding:10px 4px;font-size:15px}
 body>nav a:hover{color:var(--ink)}
 .tabs{display:flex;gap:4px;margin-inline-start:auto}
-.tabs a{display:flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:16px;white-space:nowrap}
+.tabs a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;color:var(--soft);text-decoration:none;font-size:16px;white-space:nowrap;transition:background .25s,color .25s,transform .12s}
+.ti{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .tabs a:hover{color:var(--ink)}
 .tabs a[aria-selected=true]{background:var(--gold);color:#2a1220;font-weight:600}
 @media(max-width:1000px){body>nav .wrap{row-gap:6px}.tabs{order:3;width:100%;margin:0;justify-content:space-between}.tabs a{justify-content:center;padding:0 16px;font-size:16px}}
-@media(max-width:700px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs a{padding:0 8px;font-size:15px}}
-.lang{margin-inline-start:auto;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:none;padding:0 16px;color:var(--gold);font-size:15px}
-.lang:hover{background:var(--gold);color:#2a1220}
+@media(max-width:700px){
+body>nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:#2a1220}
+body>nav .wrap{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
+.tabs{position:fixed;inset:auto 0 0 0;z-index:7;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;width:auto;margin:0;padding:6px max(6px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(6px,env(safe-area-inset-left,0px));background:rgba(34,13,26,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);box-shadow:0 -10px 30px -12px rgba(0,0,0,.6)}
+.tabs a{flex-direction:column;justify-content:center;gap:3px;min-height:58px;padding:4px 2px;border-radius:14px;font-size:12px;line-height:1.15;white-space:normal;text-align:center}
+.tabs a[aria-selected=true]{background:none;color:var(--gold);font-weight:600}
+.ti{width:48px;height:30px;padding:5px 14px;border-radius:999px;transition:background .25s}
+.tabs a[aria-selected=true] .ti{background:rgba(245,196,94,.18)}
+body{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+.aa:not(.moved){bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+body>nav b{font-size:20px}
+}
+.lang{margin-inline-start:auto;display:flex;border:1px solid var(--gold);border-radius:999px;padding:3px;gap:2px}
+.lang button{min-height:38px;min-width:44px;border:0;border-radius:999px;background:none;color:var(--gold);font-size:15px;padding:0 12px}
+.lang button:hover{background:rgba(245,196,94,.12)}
+.lang button[aria-checked=true]{background:var(--gold);color:#2a1220}
 .now{position:absolute;top:100%;left:0;right:0;display:flex;justify-content:center;gap:8px;align-items:baseline;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:rgba(54,25,42,.94);backdrop-filter:blur(8px);color:var(--soft);font-size:15px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s ease,transform .3s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .now.show{opacity:1;transform:none;pointer-events:auto}
 .now b{color:var(--gold);font-weight:500;font-size:17px}
+.now::after{content:"";position:absolute;bottom:0;inset-inline-start:0;height:2px;width:var(--p,0%);background:linear-gradient(90deg,#f5c45e,#ffe3a0);box-shadow:0 0 8px rgba(245,196,94,.6);transition:width .25s ease}
+.grp>summary:active,.inner summary:active{background:rgba(245,196,94,.07)}
+.grp>summary,.inner summary{transition:background .2s;-webkit-tap-highlight-color:transparent}
+button,.tabs a{-webkit-tap-highlight-color:transparent}
+button:active,.tabs a:active{transform:scale(.95)}
+.grp:has(>summary:active){transform:scale(.988)}
+.skel{margin-top:14px;height:76px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(100deg,var(--panel) 30%,#43213a 50%,var(--panel) 70%) 0 0/300% 100%;animation:shimmer 1.4s ease-in-out infinite}
+.skel.h{height:46px;width:55%;border:0;border-radius:10px;margin-top:0}
+@keyframes shimmer{from{background-position:100% 0}to{background-position:0 0}}
 .now i{font-style:normal;opacity:.6}
 body{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:17px}
 summary .en small{font-size:15px}
 </style>
-<nav><div class="wrap"><b>Menucha <span class="he">מנוחה</span></b><div class="tabs" id="tabs" role="tablist"></div><button type="button" id="lang" class="lang">English</button></div><button type="button" class="now" id="now" tabindex="-1"></button></nav>
+<nav><div class="wrap"><b>Menucha <span class="he">מנוחה</span></b><div class="tabs" id="tabs" role="tablist"></div><div class="lang" id="lang" role="radiogroup" aria-label="Language"><button type="button" data-l="yi" aria-checked="true" role="radio">אידיש</button><button type="button" data-l="he" aria-checked="false" role="radio">עברית</button><button type="button" data-l="en" aria-checked="false" role="radio" lang="en">EN</button></div></div><button type="button" class="now" id="now" tabindex="-1"></button></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .hero h1{font-size:clamp(36px,5.5vw,52px)}
 .hero p{color:var(--soft);font-size:17px;max-width:34em}
-.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.scene{position:relative;aspect-ratio:600/440;border-radius:18px;overflow:hidden;background:#2a1320;box-shadow:0 20px 50px -20px rgba(0,0,0,.7)}
+.scene .sc{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .9s ease}
+.scene .sc.in{opacity:0}
+.greet{color:var(--gold);font-size:18px;margin:0 0 6px;min-height:1.4em}
+.greet2{display:none}
+header.compact{padding-block:12px 4px}
+header.compact .hero{display:block}
+header.compact .hero>div:first-child{display:none}
+header.compact .scene{aspect-ratio:auto;height:clamp(150px,30vw,230px)}
+header.compact .greet2{display:block;position:absolute;z-index:2;inset-inline-start:16px;bottom:12px;margin:0;padding:6px 14px;border-radius:999px;background:rgba(26,10,20,.55);backdrop-filter:blur(6px);color:#ffe7b0;font-size:17px}
 .start{display:inline-block;margin-top:18px;background:var(--gold);color:#2a1220;font-weight:600;padding:13px 22px;border-radius:999px;text-decoration:none}
 .flame{transform-origin:50% 100%;animation:flick 3.2s ease-in-out infinite}
 .flame.b{animation-delay:-1.4s}
 .halo{animation:breathe 4s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.94,1.06)}}
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:.8}}
+.fl{transform-box:fill-box;transform-origin:50% 100%;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg) scale(1,1)}25%{transform:rotate(1deg) scale(.97,1.04)}50%{transform:rotate(-.5deg) scale(1.02,.97)}75%{transform:rotate(1.8deg) scale(.98,1.06)}}
+.gl{animation:glow 3.7s ease-in-out infinite}
+@keyframes glow{0%,100%{opacity:.78}20%{opacity:.9}35%{opacity:.72}60%{opacity:.95}80%{opacity:.8}}
+.tw{animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1}50%{opacity:.35}}
+.star3{opacity:0;animation:appear 1.2s ease forwards,twinkle 4s ease-in-out 1.2s infinite}
+@keyframes appear{to{opacity:1}}
+.drift{animation:cloud 60s linear infinite}
+@keyframes cloud{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+.bird{animation:bird 22s linear infinite}
+@keyframes bird{0%{transform:translate(40px,120px)}35%{transform:translate(320px,70px)}100%{transform:translate(320px,70px)}}
+.steam,.wisp{transform-box:fill-box;transform-origin:50% 100%;animation:steam 4.6s ease-out infinite;opacity:0}
+.wisp{animation-duration:6s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px) scaleX(.8)}25%{opacity:.75}100%{opacity:0;transform:translateY(-36px) scaleX(1.3)}}
+.beam{animation:beam 9s ease-in-out infinite}
+@keyframes beam{0%,100%{opacity:1}50%{opacity:.82}}
+.motes circle{animation:mote 12s linear infinite;opacity:0}
+@keyframes mote{0%{opacity:0;transform:translate(0,0)}20%{opacity:.8}100%{opacity:0;transform:translate(-30px,-50px)}}
 .specks circle{opacity:0;animation:drift 11s linear infinite}
 .specks circle:nth-child(2){animation-delay:-2s;animation-duration:13s}
 .specks circle:nth-child(3){animation-delay:-5s;animation-duration:12s}
@@ -67,52 +126,21 @@ summary .en small{font-size:15px}
 @keyframes drift{0%{opacity:0;transform:translate(0,0)}20%{opacity:.55}80%{opacity:.35}100%{opacity:0;transform:translate(14px,-70px)}}
 .scene{will-change:transform}
 .scene.paused *{animation-play-state:paused!important}
-@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{order:-1}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.hero .scene{order:-1}}
 </style>
 <header class="band"><div class="wrap hero">
 <div>
+<p class="greet" id="greet1"></p>
 <h1 data-t="h1">Shabbos, one quiet page at a time</h1>
 <p data-t="intro">Every tefillah of Shabbos in order, with full nikud, in Sefard, Ashkenaz or Edot HaMizrach, from lighting candles on Friday to Havdalah on Saturday night. Open a prayer when you reach it, read slowly, and close it when you're done.</p>
 <a class="start" href="#erev" data-t="start">Begin with candle lighting</a>
 </div>
-<svg class="scene" id="scene" viewBox="0 0 600 440" role="img" aria-label="Two Shabbos candles, a kiddush cup and covered challah on a table by a window at dusk">
-<defs>
-<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d4a"/><stop offset="1" stop-color="#c8665a"/></linearGradient>
-<radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
-<linearGradient id="silver" x1="0" x2="1"><stop offset="0" stop-color="#e9e2da"/><stop offset="1" stop-color="#9c8f88"/></linearGradient>
-<linearGradient id="wine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2346"/><stop offset="1" stop-color="#5a0f26"/></linearGradient>
-</defs>
-<rect width="600" height="440" fill="#36192a"/>
-<rect x="60" y="30" width="230" height="250" rx="115" fill="url(#sky)"/>
-<circle cx="220" cy="90" r="4" fill="#fff4d6" opacity=".8"/><circle cx="130" cy="70" r="2.5" fill="#fff4d6" opacity=".7"/><circle cx="250" cy="150" r="2" fill="#fff4d6" opacity=".6"/>
-<path d="M60 230 Q120 200 175 225 T290 215 V280 H60Z" fill="#4a2340" opacity=".9"/>
-<rect x="170" y="30" width="6" height="250" fill="#2a1220"/><rect x="60" y="150" width="230" height="6" fill="#2a1220"/>
-<rect x="0" y="300" width="600" height="140" fill="#f3e9dc"/>
-<rect x="0" y="300" width="600" height="10" fill="#dccdbb"/>
-<ellipse cx="380" cy="120" rx="150" ry="150" fill="url(#glow)" class="halo"/>
-<g><rect x="338" y="120" width="22" height="150" rx="3" fill="#fbf6ee"/><rect x="352" y="120" width="8" height="150" fill="#e6dccd"/>
-<path d="M330 270 h38 l-6 18 h-26z" fill="url(#silver)"/><rect x="322" y="288" width="54" height="10" rx="3" fill="url(#silver)"/>
-<path class="flame" d="M349 120 C338 104 343 86 349 72 C355 86 360 104 349 120Z" fill="#ffd166"/><path d="M349 118 C345 110 346 100 349 94 C352 100 353 110 349 118Z" fill="#fff6d8"/></g>
-<g><rect x="408" y="120" width="22" height="150" rx="3" fill="#fbf6ee"/><rect x="422" y="120" width="8" height="150" fill="#e6dccd"/>
-<path d="M400 270 h38 l-6 18 h-26z" fill="url(#silver)"/><rect x="392" y="288" width="54" height="10" rx="3" fill="url(#silver)"/>
-<path class="flame b" d="M419 120 C408 104 413 86 419 72 C425 86 430 104 419 120Z" fill="#ffd166"/><path d="M419 118 C415 110 416 100 419 94 C422 100 423 110 419 118Z" fill="#fff6d8"/></g>
-<g class="specks" fill="#ffe3a6">
-<circle cx="360" cy="200" r="1.6"/><circle cx="395" cy="230" r="1.2"/><circle cx="440" cy="180" r="1.4"/><circle cx="330" cy="160" r="1.1"/><circle cx="410" cy="150" r="1.3"/><circle cx="455" cy="215" r="1"/>
-</g>
-<ellipse cx="510" cy="398" rx="42" ry="7" fill="#c9b8a4"/>
-<path d="M478 300 h64 c0 46 -14 66 -32 70 c-18 -4 -32 -24 -32 -70z" fill="url(#silver)"/>
-<path d="M482 308 h56 c-2 34 -12 50 -28 54 c-16 -4 -26 -20 -28 -54z" fill="url(#wine)"/>
-<rect x="505" y="370" width="10" height="22" fill="#a8998f"/><ellipse cx="510" cy="394" rx="26" ry="6" fill="url(#silver)"/>
-<ellipse cx="170" cy="412" rx="140" ry="12" fill="#c9b8a4"/>
-<path d="M40 408 C40 350 90 330 170 330 C250 330 300 350 300 408Z" fill="#6d1a36"/>
-<path d="M40 408 C40 350 90 330 170 330 C250 330 300 350 300 408Z" fill="none" stroke="#f5c45e" stroke-width="3" stroke-dasharray="2 7"/>
-<path d="M70 400 C80 370 120 356 170 356 C220 356 260 370 270 400" fill="none" stroke="#f5c45e" stroke-width="1.5" opacity=".7"/>
-<text x="170" y="392" text-anchor="middle" font-family="Frank Ruhl Libre, serif" font-size="26" fill="#f5c45e">שבת קודש</text>
-</svg>
+<div class="scene" id="scene"><p class="greet2" id="greet2"></p></div>
 </div></header>
 
 <style>
-.flow{background:var(--panel);border-block:1px solid var(--line)}
+.flow{padding-block:0!important}
+.flow .wrap{padding-top:12px}
 .flow .wrap{display:grid;gap:18px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .loading{color:var(--soft);margin:0;display:flex;align-items:center;gap:12px}
@@ -123,6 +151,20 @@ summary .en small{font-size:15px}
 .loading .lf.b{animation-delay:.6s,1.1s}
 @keyframes lightup{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
 .controls button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1220}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(135deg,#3a1a2c,#2f1524);box-shadow:0 12px 30px -16px rgba(0,0,0,.7)}
+.tparsha{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:4px 10px;padding:2px 4px 4px;text-align:center}
+.tparsha b{font-family:var(--hf,"Frank Ruhl Libre"),serif;font-size:1.35rem;color:#f3c25e;font-weight:700}
+.tparsha span{font-size:.92rem;opacity:.8}
+.tparsha i{font-style:normal;font-size:.85rem;padding:2px 10px;border-radius:99px;background:rgba(243,194,94,.14);color:#f3d79a}
+.tc{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.18)}
+.tc svg{grid-row:span 3;width:30px;height:30px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tc span{color:var(--soft);font-size:14px}
+.tc b{font-size:clamp(24px,6vw,30px);font-weight:500;color:var(--ink);line-height:1.1;font-variant-numeric:tabular-nums}
+.tc small{color:var(--soft);font-size:13px}
+.tset{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tset select{min-height:40px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 14px;max-width:100%}
+.tset select:focus-visible{outline:2px solid var(--gold)}
+.tnote{grid-column:1/-1;margin:0;color:var(--soft);font-size:13px;opacity:.85}
 .cont{display:none;align-self:start;justify-self:start;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:rgba(245,196,94,.08);color:var(--ink);padding:0 20px;font-size:16px}
 .cont.show{display:inline-flex;align-items:center;gap:8px;animation:rise .5s ease both}
 .cont b{color:var(--gold);font-weight:500}
@@ -238,6 +280,8 @@ footer .he{color:var(--gold);font-size:26px}
 <span class="he">שבת שלום</span>
 </div></footer>
 
+<script src="scenes.js"></script>
+<script src="hebcal.min.js" async id="hebcal-js"></script>
 <script>
 {
 const root = document.documentElement;
@@ -272,6 +316,34 @@ const T = {
     failed: "די תפילות זענען נישט אראפגעקומען. ביטע לאדט איבער די בלאט."
   }
 };
+T.he = {
+    h1: "סידור נעים לשבת קודש",
+    intro: "כל תפילות שבת קודש, לפי הסדר ובניקוד מלא, בנוסח ספרד, אשכנז או עדות המזרח. מהדלקת הנרות בערב שבת ועד ההבדלה במוצאי שבת. פתחו תפילה כשאתם מגיעים אליה, התפללו בישוב הדעת, וסגרו אותה כשסיימתם.",
+    start: "התחילו בהדלקת נרות",
+    foot: "נוסח התפילה לקוח מה<a href=\"https://www.sefaria.org/texts/Liturgy\" style=\"color:var(--gold)\">סידורים</a> שבספריא (סידור ספרד, סידור אשכנז וסידור עדות המזרח), המבוססים על תורת אמת, דעת וסידור מצודה. המנהגים שונים אפילו בתוך אותו נוסח, לכן נהגו כפי הסידור שלכם וכהוראת הרב.",
+    nusach: "נוסח", size: "גודל", font: "גופן", page: "דף", cont: "המשיכו מהמקום שבו עצרתם:", close: "סגירה",
+    prayers: n => n === 1 ? "תפילה אחת" : n + " תפילות",
+    opening: (n, kb) => `פותחים את סידור ${n}… ${kb} KB`,
+    failed: "התפילות לא נטענו. נא לרענן את הדף."
+};
+const HE = {
+  "From candle lighting before sunset, through Kabbalat Shabbat and Maariv, to the Friday night meal.": "מהדלקת הנרות לפני השקיעה, דרך קבלת שבת ומעריב, ועד סעודת ליל שבת.",
+  "After nightfall on Saturday: Maariv, then Havdalah.": "במוצאי שבת אחרי צאת הכוכבים: מעריב, ואחר כך הבדלה.",
+  "After nightfall on Saturday: Maariv with Atah Chonantanu, then Havdalah.": "במוצאי שבת אחרי צאת הכוכבים: מעריב עם אתה חוננתנו, ואחר כך הבדלה.",
+  "Candle lighting": "הדלקת נרות", "Kabbalat Shabbat": "קבלת שבת", "Maariv": "מעריב", "Arvit": "ערבית",
+  "At the table": "על השולחן", "Morning blessings": "ברכות השחר", "Pesukei Dezimra": "פסוקי דזמרה",
+  "Shacharit": "שחרית", "Musaf": "מוסף", "The daytime meal": "סעודת היום", "Mincha": "מנחה",
+  "Seudah shlishit": "סעודה שלישית", "Havdalah": "הבדלה",
+  "About 18 minutes before sunset": "כ־18 דקות לפני השקיעה",
+  "Grace after meals, with Retzei for Shabbos": "ברכת המזון, עם רצה",
+  "Grace after meals, with Retzei for Shabbat": "ברכת המזון, עם רצה",
+  "Psalms, Lecha Dodi and Mizmor Shir": "תהלים, לכה דודי ומזמור שיר ליום השבת",
+  "Song of Songs, read before Kabbalat Shabbat": "שיר השירים, לפני קבלת שבת",
+  "The additional Amidah and what follows": "תפילת מוסף ומה שאחריה",
+  "Songs for the third meal": "זמירות לסעודה שלישית",
+  "Wine, spices and a braided candle": "יין, בשמים ונר הבדלה",
+  "With Ashrei and Uva Letzion": "עם אשרי ובא לציון"
+};
 const YI = {
   "Friday night": "פרייטאג צו נאכטס", "Shabbos day": "שבת בייטאג", "Motzei Shabbos": "מוצאי שבת קודש",
   "From candle lighting before sunset, through Kabbalat Shabbat and Maariv, to the Friday night meal.": "פון ליכט בענטשן פאר שקיעה, דורך קבלת שבת און מעריב, ביז דער סעודה פרייטאג צו נאכטס.",
@@ -295,14 +367,15 @@ const YI = {
 let lang = "yi";
 try { lang = localStorage.getItem("menucha-lang") || lang; } catch (e) {}
 if (!T[lang]) lang = "yi";
+const rtl = () => lang !== "en";
 const EN = {"Additions for Motza'ei Shabbat": "Additions for Motzei Shabbos", "Akedah": "Akeidah", "Alenu": "Aleinu", "Amida": "Shemoneh Esrei", "Amidah": "Shemoneh Esrei", "Announcement of Fast": "Announcing a fast", "Arvit": "Maariv", "Atkenu Seudata": "Askinu Seudasa", "Atkinu": "Askinu Seudasa", "Atkinu Seudata": "Askinu Seudasa", "Av HaRachamim": "Av Harachamim", "B'raita d'Rabi Yishmael": "Baraisa of Rabbi Yishmael", "BaHaB Blessing": "Blessing for the BaHaB fasts", "Bar Mitzva": "Bar mitzvah", "Barukh She'amar": "Baruch She'amar", "Baruch Hashem": "Baruch Hashem Le'olam", "Benei Heichala": "Bnei Heichala", "Birkat HaChodesh": "Blessing the new month", "Blessing of New Month": "Blessing the new month", "Birkat Hamazon": "Birkas Hamazon", "Blessing of Children": "Blessing the children", "Blessing the Children": "Blessing the children", "Blessings of the Shema": "Shema and its blessings", "Shema & Blessings": "Shema and its blessings", "The Shema": "Shema and its blessings", "Blessings on Torah": "Birchos HaTorah", "Torah Blessings": "Birchos HaTorah", "Blessings on Torah Reading": "Blessings on the Torah reading", "Communal Prayers": "Prayers for the community", "Daytime Meal": "The daytime meal", "Eishet Chayil": "Eishes Chayil", "Eshet Chayil": "Eishes Chayil", "Eshet Hayil": "Eishes Chayil", "Elokai Neshama": "Elokai Neshamah", "First Meal": "The first meal", "Fourth Meal": "Melaveh Malkah", "HaGomel": "Birchas Hagomel", "Thanksgiving Blessing": "Birchas Hagomel", "Haftarah Blessings": "Haftarah blessings", "Hagbahah": "Hagbah", "Havdala": "Havdalah", "Incense Offering": "Pitum Haketores", "Pitum Haketoret": "Pitum Haketores", "Introductory Prayers": "Opening prayers", "Kabbalat Shabbat": "Kabbalas Shabbos", "Kaddish DeRabbanan": "Kaddish Derabbanan", "Kiddusha Rabba": "Daytime Kiddush", "Shabbat Day Kiddush": "Daytime Kiddush", "Shabbat Eve Kiddush": "Friday night Kiddush", "Lekha Dodi": "Lecha Dodi", "Lechem HaPanim": "Lechem Hapanim", "Magen Avot": "Magen Avos", "Melava Malka Zemirot": "Melaveh Malkah zemiros", "Mi Sheberach": "Mi Shebeirach", "Mizmor Shir L'Yom HaShabbat": "Mizmor Shir Leyom Hashabbos", "Mizmor Shir Chanukat Habayit": "Mizmor Shir Chanukas Habayis", "Morning Blessings": "Birchos Hashachar", "Morning blessings": "Birchos Hashachar", "Morning Prayer": "Morning prayers", "Motzaei Shabbat": "Motzei Shabbos", "Motzaei Shabbat Prayers": "Prayers for Motzei Shabbos", "Motzei Shabbat Songs": "Motzei Shabbos songs", "Musaf": "Mussaf", "Netilat Yadayim": "Netilas Yadayim", "Nishmat": "Nishmas", "Nishmat Kol Chai": "Nishmas", "Offerings": "Korbanos", "Korbanot": "Korbanos", "Order of Talit": "Tallis", "Tallit": "Tallis", "Pesukei D'Zimra": "Pesukei Dezimra", "Petichat Eliyahu": "Pasach Eliyahu", "Pirkei Avot": "Pirkei Avos", "Prayer for Deceased": "For the departed", "Prayer for Mother after Chilbirth": "For a mother after childbirth", "Prayer for Oleh": "For one called to the Torah", "Prayer for Sick": "For the sick", "Psalm 130 (Shabbat Shuva)": "Psalm 130 (Shabbos Shuvah)", "Psalms for Shabbat": "Psalms for Shabbos", "Returning Sefer to Aron": "Returning the Torah", "Ribon Kol HaOlamim": "Ribon Kol Ha'olamim", "Seder Tikunei Shabbat": "Seder Tikunei Shabbos", "Sefirat HaOmer": "Sefiras Ha'omer", "Seudah shlishit": "Shalosh Seudos", "Shabbat Chatan": "Shabbos chasan", "Shabbat Torah Reading": "Torah reading", "Torah Reading": "Torah reading", "Shacharit": "Shacharis", "Shalom Alekhem": "Shalom Aleichem", "Shirat HaYam": "Az Yashir", "Song of the Day": "Shir shel yom", "Songs for Shabbat": "Zemiros", "Zemirot": "Zemiros", "Zemirot for Shabbat Evening": "Zemiros", "Zemirot for Second Meal": "Zemiros", "Sovereignty of Heaven": "Accepting Heaven's kingship", "Tzidkatkhah Tzedek": "Tzidkas'cha", "Tzitzit": "Tzitzis", "Upon Entering Synagogue": "On entering shul", "Uva LeSion": "Uva Letziyon", "Uva Letzion": "Uva Letziyon", "Vay'chulu": "Vayechulu", "Zeved HaBat": "Zeved habas", "Kaddish Shalem": "Kaddish Shalem", "Hashem Malach": "Hashem Malach", "From candle lighting before sunset, through Kabbalat Shabbat and Maariv, to the Friday night meal.": "From candle lighting before sunset, through Kabbalas Shabbos and Maariv, to the Friday night meal.", "After nightfall on Saturday: Maariv with Atah Chonantanu, then Havdalah.": "After nightfall on Motzei Shabbos: Maariv with Atah Chonantanu, then Havdalah.", "After nightfall on Saturday: Maariv, then Havdalah.": "After nightfall on Motzei Shabbos: Maariv, then Havdalah.", "Grace after meals, with Retzei for Shabbos": "Bentching after the meal, with Retzei", "Grace after meals, with Retzei for Shabbat": "Bentching after the meal, with Retzei", "Song of Songs, read before Kabbalat Shabbat": "Shir Hashirim, before Kabbalas Shabbos", "The additional Amidah and what follows": "Shemoneh Esrei of Mussaf, and what follows", "Songs for the third meal": "Zemiros for Shalosh Seudos", "With Ashrei and Uva Letzion": "With Ashrei and Uva Letziyon", "Wine, spices and a braided candle": "Wine, besamim and a Havdalah candle", "Psalms, Lecha Dodi and Mizmor Shir": "Tehillim, Lecha Dodi and Mizmor Shir"};
-const tr = s => lang === "yi" ? (YI[s] || s) : (EN[s] || s);
-const SIZES = [{z: .85, px: 14, en: "Small", yi: "קליין"}, {z: 1, px: 18, en: "Normal", yi: "נארמאל"}, {z: 1.2, px: 23, en: "Large", yi: "גרויס"}, {z: 1.45, px: 28, en: "Extra large", yi: "גאר גרויס"}];
-const PAGES = [{id: "paper", en: "Paper", yi: "פאפיר"}, {id: "evening", en: "Evening", yi: "אוונט"}];
+const tr = s => lang === "yi" ? (YI[s] || s) : lang === "he" ? (HE[s] || s) : (EN[s] || s);
+const SIZES = [{z: .85, px: 14, en: "Small", yi: "קליין", he: "קטן"}, {z: 1, px: 18, en: "Normal", yi: "נארמאל", he: "רגיל"}, {z: 1.2, px: 23, en: "Large", yi: "גרויס", he: "גדול"}, {z: 1.45, px: 28, en: "Extra large", yi: "גאר גרויס", he: "גדול מאוד"}];
+const PAGES = [{id: "paper", en: "Paper", yi: "פאפיר", he: "נייר"}, {id: "evening", en: "Evening", yi: "אוונט", he: "ערב"}];
 const FONTS = [
-  {id: "classic", css: "'Frank Ruhl Libre'", en: "Classic", yi: "קלאסיש"},
-  {id: "sefardi", css: "'David Libre'", en: "Sephardi", yi: "ספרדיש"},
-  {id: "modern", css: "'Noto Serif Hebrew'", en: "Modern", yi: "מאדערן"}
+  {id: "classic", css: "'Frank Ruhl Libre'", en: "Classic", yi: "קלאסיש", he: "קלאסי"},
+  {id: "sefardi", css: "'David Libre'", en: "Sephardi", yi: "ספרדיש", he: "ספרדי"},
+  {id: "modern", css: "'Noto Serif Hebrew'", en: "Modern", yi: "מאדערן", he: "מודרני"}
 ];
 const cache = {};
 let data = [], cur = "sefard", zoom = 1;
@@ -314,7 +387,7 @@ const notesReady = fetch("notes.json").then(r => r.json()).then(j => { NOTES = j
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const note = l => l.replace(/<small>([\s\S]*?)<\/small>/g, (m, inner) => {
   const t = NOTES[inner.replace(/<[^>]+>/g, "").trim()];
-  return t ? `<small>${esc(t[lang === "yi" ? 0 : 1])}</small>` : m;
+  return t && lang !== "he" ? `<small>${esc(t[lang === "yi" ? 0 : 1])}</small>` : m;
 });
 const plain = s => s.replace(/<small>[\s\S]*?<\/small>/g, "").replace(/<[^>]+>/g, "").replace(/[\u0591-\u05C7]/g, "").replace(/\s+/g, " ").trim();
 const BA = "ברוך אתה";
@@ -332,39 +405,189 @@ const body = it => {
   return out;
 };
 
-steps.innerHTML = `<div class="nusach" role="radiogroup" aria-label="Nusach">
-  <span id="t-nusach"></span>${NUSACH.map(n => `<button type="button" role="radio" id="n-${n.id}" data-n="${n.id}" aria-checked="${n.id === cur}"><b class="n-en">${n.en}</b> <span class="he" lang="he">${n.he}</span></button>`).join("")}
-</div>
-<p class="loading" id="loading"><svg viewBox="0 0 34 40" aria-hidden="true"><rect x="6" y="16" width="7" height="22" rx="1" fill="#fbf6ee"/><rect x="21" y="16" width="7" height="22" rx="1" fill="#fbf6ee"/><path class="lf" d="M9.5 15 C6 11 8 6 9.5 2 C11 6 13 11 9.5 15Z" fill="#ffd166"/><path class="lf b" d="M24.5 15 C21 11 23 6 24.5 2 C26 6 28 11 24.5 15Z" fill="#ffd166"/></svg><span id="lt"></span></p>
+steps.innerHTML = `<div class="times" id="times" aria-live="polite"></div>
+<p class="loading" id="loading" hidden><svg viewBox="0 0 34 40" aria-hidden="true"><rect x="6" y="16" width="7" height="22" rx="1" fill="#fbf6ee"/><rect x="21" y="16" width="7" height="22" rx="1" fill="#fbf6ee"/><path class="lf" d="M9.5 15 C6 11 8 6 9.5 2 C11 6 13 11 9.5 15Z" fill="#ffd166"/><path class="lf b" d="M24.5 15 C21 11 23 6 24.5 2 C26 6 28 11 24.5 15Z" fill="#ffd166"/></svg><span id="lt"></span></p>
 <button type="button" class="cont" id="cont"></button>
 `;
 document.body.insertAdjacentHTML("beforeend", `<button type="button" class="aa" id="aa" aria-expanded="false" aria-controls="aap"><span>א</span><span>א</span></button>
 <div class="aap" id="aap" hidden>
+<div class="controls nusach" role="radiogroup" aria-label="Nusach"><span id="t-nusach"></span>${NUSACH.map(n => `<button type="button" role="radio" id="n-${n.id}" data-n="${n.id}" aria-checked="${n.id === cur}"><b class="n-en">${n.en}</b><span class="he" lang="he">${n.he}</span></button>`).join("")}</div>
 <div class="controls" role="group" aria-label="Text size"><span id="t-size"></span>${SIZES.map(s => `<button type="button" class="sz" data-z="${s.z}" aria-pressed="false"><span style="font-size:${s.px}px">א</span></button>`).join("")}</div>
 <div class="controls" role="group" aria-label="Font"><span id="t-font"></span>${FONTS.map(f => `<button type="button" data-f="${f.id}" aria-pressed="false" style="font-family:${f.css}">${f.id}</button>`).join("")}</div>
 <div class="controls" role="group" aria-label="Page"><span id="t-page"></span>${PAGES.map(pg => `<button type="button" data-pg="${pg.id}" aria-pressed="false"><i class="sw ${pg.id}"></i>${pg.id}</button>`).join("")}</div>
 </div>`);
 const msg = document.getElementById("loading"), lt = document.getElementById("lt"), tabs = document.getElementById("tabs"), cont = document.getElementById("cont");
+const ICONS = {
+  erev: '<path d="M8 21V11M16 21V11M5 21h14M8 8.5c-1.2-1-1.2-2.8 0-5 1.2 2.2 1.2 4 0 5zM16 8.5c-1.2-1-1.2-2.8 0-5 1.2 2.2 1.2 4 0 5z"/>',
+  morning: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 7.5V4.5M5.3 11.3 3.6 9.6M18.7 11.3l1.7-1.7M8 21.5h8"/>',
+  afternoon: '<path d="M3 18h18M8 18a4 4 0 0 1 8 0M12 12V10M6.8 13.6l-1.4-1.4M17.2 13.6l1.4-1.4M12 2.5v4.5M10 5l2 2 2-2"/>',
+  motzei: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M16.5 3v3M15 4.5h3M20.5 8.5v2M19.5 9.5h2"/>'
+};
 const VIEWS = [
-  {id: "erev", en: "Friday night", yi: "פרייטאג צו נאכטס", from: 0},
-  {id: "morning", en: "Shabbos morning", yi: "שבת אינדערפרי", from: 1, keep: g => !["Mincha", "Seudah shlishit"].includes(g.en),
-   when: "Shacharis, the Torah reading and Mussaf; then Kiddush and the meal.", ywhen: "שחרית, קריאת התורה און מוסף; דערנאך קידוש און די סעודה."},
-  {id: "afternoon", en: "Shabbos afternoon", yi: "שבת נאכמיטאג", from: 1, keep: g => ["Mincha", "Seudah shlishit"].includes(g.en),
-   when: "Mincha, then Shalosh Seudos as Shabbos goes out.", ywhen: "מנחה, און דערנאך שלש סעודות ביז שבת גייט ארויס."},
-  {id: "motzei", en: "Motzei Shabbos", yi: "מוצאי שבת קודש", from: 2}
+  {id: "erev", en: "Friday night", yi: "פרייטאג צו נאכטס", he: "ליל שבת", from: 0},
+  {id: "morning", en: "Shabbos morning", yi: "שבת אינדערפרי", he: "שבת בבוקר", from: 1, keep: g => !["Mincha", "Seudah shlishit"].includes(g.en),
+   when: "Shacharis, the Torah reading and Mussaf; then Kiddush and the meal.", ywhen: "שחרית, קריאת התורה און מוסף; דערנאך קידוש און די סעודה.", hwhen: "שחרית, קריאת התורה ומוסף; אחר כך קידוש וסעודה."},
+  {id: "afternoon", en: "Shabbos afternoon", yi: "שבת נאכמיטאג", he: "שבת אחר הצהריים", from: 1, keep: g => ["Mincha", "Seudah shlishit"].includes(g.en),
+   when: "Mincha, then Shalosh Seudos as Shabbos goes out.", ywhen: "מנחה, און דערנאך שלש סעודות ביז שבת גייט ארויס.", hwhen: "מנחה, ואחר כך סעודה שלישית עד צאת השבת."},
+  {id: "motzei", en: "Motzei Shabbos", yi: "מוצאי שבת קודש", he: "מוצאי שבת קודש", from: 2}
 ];
 let view = "erev";
 const hashView = () => { const id = location.hash.slice(1).split("-")[0]; return VIEWS.some(v => v.id === id) ? id : null; };
 view = hashView() || view;
+const sceneBox = document.getElementById("scene");
+let sceneNow = null, sceneN = 0;
+function setScene(v) {
+  if (v === sceneNow || !window.SCENES) return;
+  sceneNow = v;
+  const old = [...sceneBox.querySelectorAll(".sc")];
+  sceneBox.insertAdjacentHTML("afterbegin", SCENES[v]("s" + (++sceneN)));
+  const fresh = sceneBox.querySelector(".sc");
+  if (!old.length || reduce.matches) { old.forEach(o => o.remove()); return; }
+  fresh.classList.add("in");
+  sceneBox.appendChild(fresh);
+  sceneBox.appendChild(document.getElementById("greet2"));
+  requestAnimationFrame(() => requestAnimationFrame(() => fresh.classList.remove("in")));
+  setTimeout(() => old.forEach(o => o.remove()), 950);
+}
+// ---------- candle lighting and Havdalah, calculated on the device ----------
+function sunTime(y, m, d, lat, lon, zenith) {
+  const R = Math.PI / 180;
+  const N = Math.floor(275 * m / 9) - Math.floor((m + 9) / 12) * (1 + Math.floor((y - 4 * Math.floor(y / 4) + 2) / 3)) + d - 30;
+  const lh = lon / 15, t = N + (18 - lh) / 24, M = 0.9856 * t - 3.289;
+  const L = (M + 1.916 * Math.sin(M * R) + 0.020 * Math.sin(2 * M * R) + 282.634 + 720) % 360;
+  let RA = (Math.atan(0.91764 * Math.tan(L * R)) / R + 720) % 360;
+  RA = (RA + Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90) / 15;
+  const sinD = 0.39782 * Math.sin(L * R), cosD = Math.cos(Math.asin(sinD));
+  const cosH = (Math.cos(zenith * R) - sinD * Math.sin(lat * R)) / (cosD * Math.cos(lat * R));
+  if (cosH > 1 || cosH < -1) return null;
+  const UT = ((Math.acos(cosH) / R / 15 + RA - 0.06571 * t - 6.622 - lh) % 24 + 24) % 24;
+  let ts = Date.UTC(y, m - 1, d) + UT * 3600000;
+  const noon = Date.UTC(y, m - 1, d) + (12 - lh) * 3600000;
+  while (ts - noon > 432e5) ts -= 864e5;
+  while (noon - ts > 432e5) ts += 864e5;
+  return ts;
+}
+const CITIES = [
+  ["brooklyn", "Brooklyn", "ברוקלין", 40.6782, -73.9442, "America/New_York", 18],
+  ["monsey", "Monsey", "מונסי", 41.1112, -74.0685, "America/New_York", 18],
+  ["lakewood", "Lakewood", "לייקווד", 40.0821, -74.2097, "America/New_York", 18],
+  ["kj", "Kiryas Joel", "קרית יואל", 41.3404, -74.1679, "America/New_York", 18],
+  ["miami", "Miami", "מיאמי", 25.7617, -80.1918, "America/New_York", 18],
+  ["chicago", "Chicago", "שיקגו", 41.8781, -87.6298, "America/Chicago", 18],
+  ["la", "Los Angeles", "לוס אנג׳לס", 34.0522, -118.2437, "America/Los_Angeles", 18],
+  ["montreal", "Montreal", "מונטריאול", 45.5017, -73.5673, "America/Toronto", 18],
+  ["toronto", "Toronto", "טורונטו", 43.6532, -79.3832, "America/Toronto", 18],
+  ["london", "London", "לונדון", 51.5072, -0.1276, "Europe/London", 18],
+  ["manchester", "Manchester", "מנצ׳סטר", 53.4808, -2.2426, "Europe/London", 18],
+  ["antwerp", "Antwerp", "אנטוורפן", 51.2194, 4.4025, "Europe/Brussels", 18],
+  ["paris", "Paris", "פריז", 48.8566, 2.3522, "Europe/Paris", 18],
+  ["jerusalem", "Jerusalem", "ירושלים", 31.7683, 35.2137, "Asia/Jerusalem", 40],
+  ["bneibrak", "Bnei Brak", "בני ברק", 32.0807, 34.8338, "Asia/Jerusalem", 18],
+  ["telaviv", "Tel Aviv", "תל אביב", 32.0853, 34.7818, "Asia/Jerusalem", 18],
+  ["joburg", "Johannesburg", "יוהנסבורג", -26.2041, 28.0473, "Africa/Johannesburg", 18],
+  ["melbourne", "Melbourne", "מלבורן", -37.8136, 144.9631, "Australia/Melbourne", 18],
+  ["buenosaires", "Buenos Aires", "בואנוס איירס", -34.6037, -58.3816, "America/Argentina/Buenos_Aires", 18]
+].map(([id, en, he, lat, lon, tz, cm]) => ({id, en, he, lat, lon, tz, cm}));
+const TZ = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ""; } })();
+let city = null, hvMode = "std";
+try { city = JSON.parse(localStorage.getItem("menucha-city") || "null"); hvMode = localStorage.getItem("menucha-hv") || "std"; } catch (e) {}
+if (!city || (city.id !== "geo" && !CITIES.some(c => c.id === city.id))) city = {id: (CITIES.find(c => c.tz === TZ) || CITIES[0]).id, guessed: true};
+const place_ = () => city.id === "geo" ? {lat: city.lat, lon: city.lon, tz: city.tz || TZ, cm: 18} : CITIES.find(c => c.id === city.id);
+const TL = {
+  yi: {candle: "ליכט בענטשן", hav: "הבדלה", motzei: "מוצאי שבת", geo: "מיין ארט", std: "הבדלה: רעגולער", rt: "הבדלה: ר״ת (72 מינוט)", note: "אויסגערעכנט לויטן שקיעה. קוקט נאך אין אייער לוח.", noGeo: "מען קען נישט באקומען אייער ארט.", guess: "געטראפן לויט אייער צייט־זאנע"},
+  he: {candle: "הדלקת נרות", hav: "הבדלה", motzei: "מוצאי שבת", geo: "המיקום שלי", std: "הבדלה: רגיל", rt: "הבדלה: ר״ת (72 דק׳)", note: "מחושב לפי השקיעה. בדקו בלוח המקומי.", noGeo: "לא ניתן לקבל את המיקום.", guess: "נבחר לפי אזור הזמן שלכם"},
+  en: {candle: "Candle lighting", hav: "Havdalah", motzei: "Motzei Shabbos", geo: "My location", std: "Havdalah: standard", rt: "Havdalah: Rabbeinu Tam (72 min)", note: "Calculated from sunset. Check your local luach.", noGeo: "Couldn't get your location.", guess: "picked from your time zone"}
+};
+function weekTimes(now = Date.now()) {
+  const P = place_();
+  if (!P) return null;
+  const base = new Date(now), wd = base.getDay();
+  let off = wd === 6 ? -1 : (5 - wd + 7) % 7;
+  for (let k = 0; k < 2; k++) {
+    const f = new Date(base.getFullYear(), base.getMonth(), base.getDate() + off);
+    const s = new Date(f.getFullYear(), f.getMonth(), f.getDate() + 1);
+    const ss = sunTime(f.getFullYear(), f.getMonth() + 1, f.getDate(), P.lat, P.lon, 90.833);
+    const sat = hvMode === "rt" ? (x => x && x + 72 * 6e4)(sunTime(s.getFullYear(), s.getMonth() + 1, s.getDate(), P.lat, P.lon, 90.833))
+                                : sunTime(s.getFullYear(), s.getMonth() + 1, s.getDate(), P.lat, P.lon, 98.5);
+    if (ss == null || sat == null) return null;
+    const candle = Math.floor((ss - P.cm * 6e4) / 6e4) * 6e4, hav = Math.ceil(sat / 6e4) * 6e4;
+    if (now > hav + 6e4 && k === 0) { off += 7; continue; }
+    return {candle, hav, tz: P.tz, fri: f, sat: s};
+  }
+}
+const ICON_CANDLE = '<path d="M9 21V11M15 21V11M6 21h12M9 8c-1.2-1-1.2-2.8 0-5 1.2 2.2 1.2 4 0 5zM15 8c-1.2-1-1.2-2.8 0-5 1.2 2.2 1.2 4 0 5z"/>';
+const ICON_HAV = '<path d="M12 21v-4M9 21h6M10 17l-1-9 3-1 3 1-1 9zM10 11l4-2M10 14l4-2M12 6c-1.2-1-1.2-2.6 0-4 1.2 1.4 1.2 3 0 4z"/>';
+function parsha(W) {
+  const H = window.hebcal;
+  if (!H || !W) return "";
+  try {
+    const P = place_(), il = (P.tz || TZ) === "Asia/Jerusalem";
+    const hd = new H.HDate(new Date(W.sat.getFullYear(), W.sat.getMonth(), W.sat.getDate(), 12));
+    const F = H.flags, loc = lang === "en" ? "ashkenazi" : "he-x-NoNikud";
+    const day0 = hd.greg(), ev = H.HebrewCalendar.calendar({start: day0, end: day0, il, shabbatMevarchim: true});
+    const has = (e, f) => e.getFlags() & f;
+    const clean = s => s.replace(/\s*\d{4}$/, "").replace(/\(CH[’']{2}M\)/, "(Chol Hamoed)").replace(/:.*$/, "").trim();
+    const chag = ev.find(e => has(e, F.CHAG | F.CHOL_HAMOED));
+    const r = new H.Sedra(hd.getFullYear(), il).lookup(hd);
+    const word = lang === "en" ? "Parshas " : "פרשת ";
+    const main = chag ? clean(chag.render(loc)) : word + r.parsha.map(x => H.Locale.gettext(x, loc)).join(lang === "en" ? "-" : "־");
+    const extra = chag ? [] : ev.filter(e => has(e, F.SPECIAL_SHABBAT | F.ROSH_CHODESH | F.SHABBAT_MEVARCHIM) || /^Chanukah/.test(e.getDesc())).map(e => clean(e.render(loc)));
+    const date = lang === "en" ? hd.render("ashkenazi", false) : hd.renderGematriya(true).replace(/\s+\S+$/, "");
+    return `<div class="tparsha"><b>${esc(main)}</b><span>${esc(date)}</span>${[...new Set(extra)].map(x => `<i>${esc(x)}</i>`).join("")}</div>`;
+  } catch (e) { return ""; }
+}
+function renderTimes() {
+  const box = document.getElementById("times");
+  if (!box) return;
+  const L = TL[lang], W = weekTimes(), loc = lang === "en" ? "en-US" : "he-IL";
+  const hm = ts => { const s = new Intl.DateTimeFormat("en-US", {hour: "numeric", minute: "2-digit", timeZone: W.tz}).format(ts).replace(/\u202f/g, " "); return lang === "en" ? s : s.replace(/\s*[AP]M$/i, "").trim(); };
+  const YM = ["יאנואר", "פעברואר", "מערץ", "אפריל", "מאי", "יוני", "יולי", "אויגוסט", "סעפטעמבער", "אקטאבער", "נאוועמבער", "דעצעמבער"];
+  const day = dt => lang === "yi" ? `פרייטאג, ${dt.getDate()} ${YM[dt.getMonth()]}` : new Intl.DateTimeFormat(loc, {weekday: "long", day: "numeric", month: "long"}).format(dt);
+  const opts = CITIES.map(c => `<option value="${c.id}"${c.id === city.id ? " selected" : ""}>${esc(lang === "en" ? c.en : c.he)}</option>`).join("");
+  box.innerHTML = parsha(W) + (W ? `
+    <div class="tc"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON_CANDLE}</svg><span>${L.candle}</span><b dir="ltr">${hm(W.candle)}</b><small>${day(W.fri)}</small></div>
+    <div class="tc"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON_HAV}</svg><span>${L.hav}</span><b dir="ltr">${hm(W.hav)}</b><small>${L.motzei}</small></div>` : "") + `
+    <div class="tset"><select id="city" aria-label="City"><option value="geo"${city.id === "geo" ? " selected" : ""}>📍 ${L.geo}</option>${opts}</select>
+    <select id="hvm" aria-label="Havdalah"><option value="std"${hvMode === "std" ? " selected" : ""}>${L.std}</option><option value="rt"${hvMode === "rt" ? " selected" : ""}>${L.rt}</option></select></div>
+    <p class="tnote" id="tnote">${L.note}${city.guessed ? " · " + L.guess : ""}</p>`;
+  document.getElementById("city").onchange = e => {
+    const v = e.target.value;
+    if (v !== "geo") { city = {id: v}; saveCity(); return; }
+    const fail = () => { document.getElementById("tnote").textContent = L.noGeo; e.target.value = city.id; };
+    if (!navigator.geolocation) return fail();
+    navigator.geolocation.getCurrentPosition(p => { city = {id: "geo", lat: p.coords.latitude, lon: p.coords.longitude, tz: TZ}; saveCity(); }, fail, {timeout: 10000, maximumAge: 864e5});
+  };
+  document.getElementById("hvm").onchange = e => { hvMode = e.target.value; try { localStorage.setItem("menucha-hv", hvMode); } catch (x) {} renderTimes(); setGreet(); };
+}
+(function waitCal(n) {
+  if (window.hebcal) return renderTimes();
+  if (n < 80) setTimeout(() => waitCal(n + 1), 150);
+})(0);
+function saveCity() { try { localStorage.setItem("menucha-city", JSON.stringify(city)); } catch (e) {} renderTimes(); setGreet(); }
+const GREET = {yi: ["גוט שבת!", "א גוטע וואך!"], he: ["שבת שלום!", "שבוע טוב!"], en: ["Good Shabbos!", "A good week!"]};
+function setGreet() {
+  const d = new Date(), wd = d.getDay(), hr = d.getHours(), W = weekTimes();
+  const inShabbos = W ? d >= W.candle && d < W.hav : (wd === 6 && hr < 18);
+  const shabbos = inShabbos || (wd === 5 && hr >= 12);
+  const g = GREET[lang][shabbos ? 0 : 1];
+  document.getElementById("greet1").textContent = g;
+  document.getElementById("greet2").textContent = g;
+}
+let seen = false;
+try { seen = !!localStorage.getItem("menucha-seen"); } catch (e) {}
+if (seen) document.querySelector("body>header").classList.add("compact");
+const skeleton = () => `<section class="band svc"><div class="wrap"><div class="skel h"></div>${"<div class=skel></div>".repeat(4)}</div></section>`;
+const buzz = () => { try { navigator.vibrate?.(8); } catch (e) {} };
 const part = v => {
   const s = data[v.from];
-  return {id: v.id, en: v.en, name: lang === "yi" ? v.yi : v.en, he: s.he,
-    when: v.when ? (lang === "yi" ? v.ywhen : v.when) : tr(s.when),
+  return {id: v.id, en: v.en, name: v[lang], he: s.he,
+    when: v.when ? (lang === "yi" ? v.ywhen : lang === "he" ? v.hwhen : v.when) : tr(s.when),
     groups: s.groups.map((g, gi) => ({g, k: v.from + "." + gi})).filter(x => !v.keep || v.keep(x.g))};
 };
 
 function render() {
-  tabs.innerHTML = VIEWS.map(v => `<a href="#${v.id}" role="tab" aria-selected="${v.id === view}">${lang === "yi" ? v.yi : v.en}</a>`).join("");
+  tabs.innerHTML = VIEWS.map(v => `<a href="#${v.id}" role="tab" aria-selected="${v.id === view}"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true">${ICONS[v.id]}</svg><span>${v[lang]}</span></a>`).join("");
+  setScene(view);
   const s = part(VIEWS.find(v => v.id === view));
   main.innerHTML = `
 <section class="band svc" id="${s.id}"><div class="wrap">
@@ -373,7 +596,7 @@ function render() {
   <summary><span class="gn">${tr(g.en)}<small>${T[lang].prayers(g.items.length)}</small></span></summary>
   <div class="inner">
   ${g.items.map((it, ii) => `<details data-k="${k}.${ii}">
-   <summary><span class="en">${lang === "yi" ? (it.he || it.en) : tr(it.en)}${it.sub ? `<small>${tr(it.sub)}</small>` : ""}</span></summary>
+   <summary><span class="en">${rtl() ? (it.he || it.en) : tr(it.en)}${it.sub ? `<small>${tr(it.sub)}</small>` : ""}</span></summary>
    <div class="body"></div>
   </details>`).join("")}
   </div>
@@ -387,7 +610,7 @@ async function load(id) {
   try { localStorage.setItem("menucha-nusach-v2", id); } catch (e) {}
   cur = id;
   if (!cache[id]) {
-    msg.hidden = false;
+    if (!data.length) main.innerHTML = skeleton();
     try {
       const r = await fetch(n.file);
       if (!r.ok) throw new Error(r.status);
@@ -397,11 +620,13 @@ async function load(id) {
         const {done, value} = await reader.read();
         if (done) break;
         parts.push(value); got += value.length;
-        lt.textContent = T[lang].opening(lang === "yi" ? n.he : n.en, Math.round(got / 1024));
+        lt.textContent = T[lang].opening(rtl() ? n.he : n.en, Math.round(got / 1024));
       }
       cache[id] = JSON.parse(await new Blob(parts).text());
     } catch (e) {
+      msg.hidden = false;
       lt.textContent = T[lang].failed;
+      main.innerHTML = "";
       return;
     }
   }
@@ -409,16 +634,19 @@ async function load(id) {
   msg.hidden = true;
   data = cache[id];
   render();
+  try { localStorage.setItem("menucha-seen", "1"); } catch (e) {}
   curItem = null; track();
   showCont();
   wake();
 }
 
-steps.addEventListener("click", e => {
+document.addEventListener("click", e => {
   const b = e.target.closest("[data-n]");
   if (b && b.dataset.n !== cur) load(b.dataset.n);
 });
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+setScene(view);
+setInterval(() => { setGreet(); if (Date.now() % 36e5 < 6e4) renderTimes(); }, 6e4);
 const itemOf = k => { const [a, b, c] = k.split(".").map(Number); return data[a]?.groups[b]?.items[c]; };
 const fill = d => {
   if (!d.dataset.k || d.dataset.done) return;
@@ -459,6 +687,11 @@ function track() {
   for (const d of main.querySelectorAll(".inner details[open]")) {
     const r = d.getBoundingClientRect();
     if (r.top <= line && r.bottom > line) { found = d; break; }
+  }
+  if (found) {
+    const all = [...main.querySelectorAll(".inner>details")], i = all.indexOf(found), r = found.getBoundingClientRect();
+    const frac = Math.min(1, Math.max(0, (line - r.top) / Math.max(1, r.height)));
+    nowEl.style.setProperty("--p", ((i + frac) / all.length * 100).toFixed(1) + "%");
   }
   if (found === curItem) return;
   curItem = found;
@@ -521,10 +754,12 @@ main.addEventListener("click", e => {
   const d = s.parentElement;
   e.preventDefault();
   if (d.dataset.anim) return;
+  if (d.matches(".grp") && !d.open) buzz();
   d.open ? closeSoft(d) : openSoft(d);
 });
 let switching = null;
 function switchView(v, then) {
+  const from = VIEWS.findIndex(x => x.id === view), to = VIEWS.findIndex(x => x.id === v);
   if (!data.length || !VIEWS.some(x => x.id === v)) return;
   if (v === view) { then && then(); return; }
   view = v;
@@ -538,16 +773,28 @@ function switchView(v, then) {
   switching?.cancel();
   main.style.minHeight = main.offsetHeight + "px";
   if (up) scrollTo({top, behavior: "smooth"});
-  switching = main.animate([{opacity: 1, transform: "none"}, {opacity: 0, transform: "translateY(6px)"}], {duration: 200, easing: "ease-in", fill: "forwards"});
+  const sx = (to > from ? 1 : -1) * (rtl() ? -1 : 1) * 28;
+  buzz();
+  switching = main.animate([{opacity: 1, transform: "none"}, {opacity: 0, transform: `translateX(${-sx}px)`}], {duration: 200, easing: "ease-in", fill: "forwards"});
   switching.finished.then(() => {
     render();
     curItem = null; track();
     switching.cancel(); switching = null;
-    main.animate([{opacity: 0, transform: "translateY(10px)"}, {opacity: 1, transform: "none"}], {duration: 380, easing: "cubic-bezier(.2,.7,.2,1)"});
+    main.animate([{opacity: 0, transform: `translateX(${sx}px)`}, {opacity: 1, transform: "none"}], {duration: 380, easing: "cubic-bezier(.2,.7,.2,1)"});
     setTimeout(() => { main.style.minHeight = ""; }, 400);
     done();
   }).catch(() => {});
 }
+let sw = null;
+main.addEventListener("touchstart", e => { if (e.touches.length === 1) sw = {x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now()}; }, {passive: true});
+main.addEventListener("touchend", e => {
+  if (!sw) return;
+  const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y, quick = Date.now() - sw.t < 700;
+  sw = null;
+  if (!quick || Math.abs(dx) < 70 || Math.abs(dx) < Math.abs(dy) * 1.8) return;
+  const i = VIEWS.findIndex(x => x.id === view), fwd = rtl() ? dx > 0 : dx < 0, n = i + (fwd ? 1 : -1);
+  if (n >= 0 && n < VIEWS.length) switchView(VIEWS[n].id);
+}, {passive: true});
 tabs.addEventListener("click", e => {
   const a = e.target.closest("a");
   if (!a) return;
@@ -660,14 +907,14 @@ let sceneVisible = true;
 new IntersectionObserver(es => { sceneVisible = es[0].isIntersecting; wake(); }).observe(scene);
 let ticking = false;
 addEventListener("scroll", () => {
-  if (ticking || reduce.matches || !sceneVisible) return;
+  if (ticking || reduce.matches) return;
   ticking = true;
   requestAnimationFrame(() => { scene.style.transform = `translateY(${Math.min(scrollY, 900) * 0.12}px)`; ticking = false; });
 }, {passive: true});
 const placeName = () => {
   if (!place || place.n !== cur || !data.length) return "";
   const it = itemOf(place.k);
-  return it ? (lang === "yi" ? (it.he || it.en) : tr(it.en)) : "";
+  return it ? (rtl() ? (it.he || it.en) : tr(it.en)) : "";
 };
 function showCont() {
   const nm = placeName();
@@ -689,31 +936,33 @@ cont.onclick = () => {
 
 function setLang(l) {
   lang = l;
+  setGreet();
+  renderTimes();
   try { localStorage.setItem("menucha-lang", l); } catch (e) {}
-  root.lang = l === "yi" ? "yi" : "en";
-  root.dir = l === "yi" ? "rtl" : "ltr";
+  root.lang = l;
+  root.dir = l === "en" ? "ltr" : "rtl";
+  document.querySelectorAll("#lang [data-l]").forEach(b => b.setAttribute("aria-checked", b.dataset.l === l));
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[l][e.dataset.t]);
   document.getElementById("t-nusach").textContent = T[l].nusach;
   document.getElementById("t-size").textContent = T[l].size;
   szBtns.forEach(b => b.setAttribute("aria-label", SIZES.find(s => s.z === +b.dataset.z)[l]));
   szBtns.forEach(b => b.title = SIZES.find(s => s.z === +b.dataset.z)[l]);
-  aa.setAttribute("aria-label", l === "yi" ? "גרייס און שריפט" : "Text size and font");
+  aa.setAttribute("aria-label", {yi: "גרייס און שריפט", he: "גודל וגופן", en: "Text size and font"}[l]);
   curItem = null; track();
   document.getElementById("t-font").textContent = T[l].font;
   fontBtns.forEach(b => b.textContent = FONTS.find(f => f.id === b.dataset.f)[l]);
   document.getElementById("t-page").textContent = T[l].page;
   pageBtns.forEach(b => { b.lastChild.textContent = PAGES.find(x => x.id === b.dataset.pg)[l]; });
-  document.getElementById("lang").textContent = T[l].other;
-  document.querySelectorAll(".n-en").forEach(e => e.hidden = l === "yi");
-  document.querySelectorAll(".nusach .he").forEach(e => e.hidden = l !== "yi");
+  document.querySelectorAll(".n-en").forEach(e => e.hidden = l !== "en");
+  document.querySelectorAll(".nusach .he").forEach(e => e.hidden = l === "en");
   if (data.length) { render(); wake(); }
   showCont();
 }
-document.getElementById("lang").onclick = () => setLang(lang === "yi" ? "en" : "yi");
+document.querySelectorAll("#lang [data-l]").forEach(b => b.onclick = () => b.dataset.l !== lang && setLang(b.dataset.l));
 setLang(lang);
 const topbar = document.querySelector("body>nav");
 const pin = () => {
-  const small = innerWidth <= 1000;
+  const small = innerWidth <= 1000 && innerWidth > 700;
   const off = small ? tabs.offsetTop - 6 : 0;
   topbar.style.top = -off + "px";
   root.style.scrollPaddingTop = (topbar.offsetHeight - off + 8) + "px";
