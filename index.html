@@ -6,9 +6,9 @@
 <title>Menucha Shabbos siddur</title>
 <meta name="claude:search" content="A calm online siddur for Shabbos, with every prayer laid out in order from Friday candle lighting to Havdalah. People pick a nusach (Sefard, Ashkenaz or Edot HaMizrach) and read the full Hebrew text with nikud in large, relaxed type, opening prayers one at a time. It looks like a candlelit Friday night table in deep wine and gold. Also a Shabbat prayer book, tefillos site, or Jewish prayer website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400;500;700&family=David+Libre:wght@400;500;700&family=Noto+Serif+Hebrew:wght@400;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#2a1220;--panel:#36192a;--line:#4d2a3c;--ink:#f6ecdf;--soft:#cdb8ae;--gold:#f5c45e;--wine:#7a1f3d;--fs:26px}
+:root{color-scheme:dark;--bg:#2a1220;--panel:#36192a;--line:#4d2a3c;--ink:#f6ecdf;--soft:#cdb8ae;--gold:#f5c45e;--wine:#7a1f3d;--fs:26px;--hf:"Frank Ruhl Libre"}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
@@ -38,10 +38,14 @@ body>nav a:hover{color:var(--ink)}
 @media(max-width:700px){.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tabs a{padding:0 8px;font-size:15px}}
 .lang{margin-inline-start:auto;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:none;padding:0 16px;color:var(--gold);font-size:15px}
 .lang:hover{background:var(--gold);color:#2a1220}
+.now{position:absolute;top:100%;left:0;right:0;display:flex;justify-content:center;gap:8px;align-items:baseline;padding:8px 16px;border:0;border-bottom:1px solid var(--line);background:rgba(54,25,42,.94);backdrop-filter:blur(8px);color:var(--soft);font-size:15px;opacity:0;transform:translateY(-6px);pointer-events:none;transition:opacity .3s ease,transform .3s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now.show{opacity:1;transform:none;pointer-events:auto}
+.now b{color:var(--gold);font-weight:500;font-size:17px}
+.now i{font-style:normal;opacity:.6}
 body{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:17px}
 summary .en small{font-size:15px}
 </style>
-<nav><div class="wrap"><b>Menucha <span class="he">מנוחה</span></b><div class="tabs" id="tabs" role="tablist"></div><button type="button" id="lang" class="lang">English</button></div></nav>
+<nav><div class="wrap"><b>Menucha <span class="he">מנוחה</span></b><div class="tabs" id="tabs" role="tablist"></div><button type="button" id="lang" class="lang">English</button></div><button type="button" class="now" id="now" tabindex="-1"></button></nav>
 
 <style>
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -54,6 +58,15 @@ summary .en small{font-size:15px}
 .halo{animation:breathe 4s ease-in-out infinite}
 @keyframes flick{0%,100%{transform:scale(1,1)}50%{transform:scale(.94,1.06)}}
 @keyframes breathe{0%,100%{opacity:.55}50%{opacity:.8}}
+.specks circle{opacity:0;animation:drift 11s linear infinite}
+.specks circle:nth-child(2){animation-delay:-2s;animation-duration:13s}
+.specks circle:nth-child(3){animation-delay:-5s;animation-duration:12s}
+.specks circle:nth-child(4){animation-delay:-7s;animation-duration:14s}
+.specks circle:nth-child(5){animation-delay:-9s;animation-duration:10s}
+.specks circle:nth-child(6){animation-delay:-4s;animation-duration:15s}
+@keyframes drift{0%{opacity:0;transform:translate(0,0)}20%{opacity:.55}80%{opacity:.35}100%{opacity:0;transform:translate(14px,-70px)}}
+.scene{will-change:transform}
+.scene.paused *{animation-play-state:paused!important}
 @media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{order:-1}}
 </style>
 <header class="band"><div class="wrap hero">
@@ -62,7 +75,7 @@ summary .en small{font-size:15px}
 <p data-t="intro">Every tefillah of Shabbos in order, with full nikud, in Sefard, Ashkenaz or Edot HaMizrach, from lighting candles on Friday to Havdalah on Saturday night. Open a prayer when you reach it, read slowly, and close it when you're done.</p>
 <a class="start" href="#erev" data-t="start">Begin with candle lighting</a>
 </div>
-<svg viewBox="0 0 600 440" role="img" aria-label="Two Shabbos candles, a kiddush cup and covered challah on a table by a window at dusk">
+<svg class="scene" id="scene" viewBox="0 0 600 440" role="img" aria-label="Two Shabbos candles, a kiddush cup and covered challah on a table by a window at dusk">
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a1d4a"/><stop offset="1" stop-color="#c8665a"/></linearGradient>
 <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
@@ -83,6 +96,9 @@ summary .en small{font-size:15px}
 <g><rect x="408" y="120" width="22" height="150" rx="3" fill="#fbf6ee"/><rect x="422" y="120" width="8" height="150" fill="#e6dccd"/>
 <path d="M400 270 h38 l-6 18 h-26z" fill="url(#silver)"/><rect x="392" y="288" width="54" height="10" rx="3" fill="url(#silver)"/>
 <path class="flame b" d="M419 120 C408 104 413 86 419 72 C425 86 430 104 419 120Z" fill="#ffd166"/><path d="M419 118 C415 110 416 100 419 94 C422 100 423 110 419 118Z" fill="#fff6d8"/></g>
+<g class="specks" fill="#ffe3a6">
+<circle cx="360" cy="200" r="1.6"/><circle cx="395" cy="230" r="1.2"/><circle cx="440" cy="180" r="1.4"/><circle cx="330" cy="160" r="1.1"/><circle cx="410" cy="150" r="1.3"/><circle cx="455" cy="215" r="1"/>
+</g>
 <ellipse cx="510" cy="398" rx="42" ry="7" fill="#c9b8a4"/>
 <path d="M478 300 h64 c0 46 -14 66 -32 70 c-18 -4 -32 -24 -32 -70z" fill="url(#silver)"/>
 <path d="M482 308 h56 c-2 34 -12 50 -28 54 c-16 -4 -26 -20 -28 -54z" fill="url(#wine)"/>
@@ -99,7 +115,17 @@ summary .en small{font-size:15px}
 .flow{background:var(--panel);border-block:1px solid var(--line)}
 .flow .wrap{display:grid;gap:18px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.loading{color:var(--soft);margin:0}
+.loading{color:var(--soft);margin:0;display:flex;align-items:center;gap:12px}
+.loading svg{width:34px;height:40px;flex:none}
+.loading[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.loading .lf{opacity:1}}
+.loading .lf{opacity:0;transform-origin:50% 100%;animation:lightup .5s ease forwards,flick 2.6s ease-in-out .5s infinite}
+.loading .lf.b{animation-delay:.6s,1.1s}
+@keyframes lightup{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.controls button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2a1220}
+.cont{display:none;align-self:start;justify-self:start;min-height:44px;border-radius:999px;border:1px solid var(--gold);background:rgba(245,196,94,.08);color:var(--ink);padding:0 20px;font-size:16px}
+.cont.show{display:inline-flex;align-items:center;gap:8px;animation:rise .5s ease both}
+.cont b{color:var(--gold);font-weight:500}
 .nusach{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--soft);font-size:15px}
 .nusach>span{margin-inline-end:6px}
 .nusach button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 18px;font-size:16px}
@@ -116,7 +142,20 @@ summary .en small{font-size:15px}
 .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:var(--soft);font-size:15px}
 .controls button{min-width:44px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 16px}
 .controls button:hover{border-color:var(--gold)}
-.controls output{min-width:3.2em;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.controls .sz{width:52px;padding:0;display:inline-grid;place-items:center;line-height:1}
+.aa{position:fixed;z-index:6;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-end:16px;width:44px;height:44px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-radius:50%;border:1px solid var(--gold);background:rgba(42,18,32,.94);backdrop-filter:blur(8px);color:var(--gold);box-shadow:0 10px 28px -8px rgba(0,0,0,.7),0 0 0 4px rgba(245,196,94,.06);display:flex;align-items:baseline;justify-content:center;gap:1px;padding:8px 0 0;transition:transform .2s ease,box-shadow .3s ease,opacity .2s}
+.aa.moved{inset:auto}
+.aa.drag{cursor:grabbing;transform:scale(1.08);transition:none;opacity:.9}
+.aa span:first-child{font-size:12px}.aa span:last-child{font-size:18px}
+.aa:hover,.aa[aria-expanded=true]{transform:translateY(-2px);box-shadow:0 12px 30px -8px rgba(0,0,0,.7),0 0 18px -2px rgba(245,196,94,.35)}
+.aap{position:fixed;z-index:6;max-width:calc(100vw - 36px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:14px;box-shadow:0 18px 50px -12px rgba(0,0,0,.75);animation:rise .3s ease both}
+.aap[hidden]{display:none}
+.aap .controls{gap:8px}
+.aap .controls>span{flex-basis:100%;font-size:14px;margin-bottom:-2px}
+.aap .controls button{padding:0 14px}
+.aap [data-pg]{display:inline-flex;align-items:center;gap:8px}
+.sw{width:16px;height:16px;border-radius:4px;display:inline-block;box-shadow:inset 0 0 0 1px rgba(150,105,50,.6)}
+.sw.paper{background:linear-gradient(#f8efdd,#ecdcbd)}.sw.evening{background:#331828;box-shadow:inset 0 0 0 1px rgba(245,196,94,.5)}
 #services{zoom:var(--z,1)}
 @media(max-width:760px){.cards{grid-template-columns:1fr}}
 </style>
@@ -128,7 +167,11 @@ summary .en small{font-size:15px}
 .svc h2{font-size:clamp(32px,4.5vw,46px)}
 .svc>.wrap>header .he{font-size:clamp(28px,4vw,40px);color:var(--gold)}
 .svc .when{color:var(--soft);margin:6px 0 0;max-width:40em}
-.grp{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.grp{margin-top:14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);transition:transform .25s ease,box-shadow .3s ease,border-color .3s ease}
+@media(hover:hover){.grp:not([open]):hover{transform:translateY(-2px);border-color:#6b3a4f;box-shadow:0 10px 30px -12px rgba(245,196,94,.35),0 0 0 1px rgba(245,196,94,.08)}}
+#services{transition:opacity .22s ease}
+#services.fade{opacity:0}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .grp>summary{padding:18px 20px;min-height:64px;justify-content:flex-start}
 .grp>summary .gn{margin-inline-end:auto}
 .grp>summary .gn{font-family:"Frank Ruhl Libre",Georgia,serif;font-size:clamp(22px,3vw,28px);font-weight:500;line-height:1.15}
@@ -152,8 +195,28 @@ summary .en small{display:block;color:var(--soft);font-weight:400;font-size:14px
 summary .he{font-size:23px;color:var(--gold);text-align:right}
 summary:hover .en{color:var(--gold)}
 .body{padding:4px 4px 28px}
-.text{direction:rtl;text-align:right;font-family:"Frank Ruhl Libre","Times New Roman",serif;font-size:var(--fs);line-height:1.85;max-width:40em;margin-left:auto}
+.text{animation:rise .6s ease both;direction:rtl;text-align:right;font-family:var(--hf),"Frank Ruhl Libre","Times New Roman",serif;font-size:var(--fs);line-height:1.85;max-width:40em;margin-left:auto}
 .text p{margin:0 0 .6em}
+.page{position:relative;margin:4px 0 0;padding:clamp(22px,4vw,40px) clamp(18px,4.5vw,48px);border-radius:14px;color:#2b1810;
+ background:radial-gradient(ellipse 80% 45% at 50% 0%,rgba(255,210,130,.38),transparent 70%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .18 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#f8efdd,#f1e3c7 60%,#ecdcbd);
+ box-shadow:inset 0 0 0 1px rgba(150,105,50,.45),inset 0 0 0 7px #f6ecd8,inset 0 0 0 8px rgba(150,105,50,.3),inset 0 0 70px rgba(130,85,30,.18),0 14px 34px -14px rgba(0,0,0,.7)}
+.page .text{margin-inline:auto;max-width:38em}
+@media(max-width:600px){.inner{padding:4px 8px 10px}.page{padding:22px 16px}}
+.page .text b{color:#7a1f3d}
+.page .text p.alt{color:#6a5040}
+.page .text p.alt b{color:#93405a}
+.text p{transition:color .3s}
+.page .text small{color:#7a6048}
+.page .text h4{color:#9a6a1c}
+.page .text h4.l2{color:#7a6048}
+.page::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(ellipse 60% 30% at 50% 0%,rgba(255,235,190,.5),transparent 70%);mix-blend-mode:soft-light}
+:root[data-page=evening] .page{color:var(--ink);background:radial-gradient(ellipse 80% 40% at 50% 0%,rgba(245,196,94,.14),transparent 70%),linear-gradient(180deg,#331828,#2b1322);box-shadow:inset 0 0 0 1px rgba(245,196,94,.28),inset 0 0 0 7px #2f1525,inset 0 0 0 8px rgba(245,196,94,.14),inset 0 0 70px rgba(0,0,0,.35),0 14px 34px -14px rgba(0,0,0,.7)}
+:root[data-page=evening] .page::before{display:none}
+:root[data-page=evening] .page .text b{color:#fff3d6}
+:root[data-page=evening] .page .text p.alt{color:#d2bfae}
+:root[data-page=evening] .page .text p.alt b{color:#ead9bd}
+:root[data-page=evening] .page .text small{color:var(--soft)}
+:root[data-page=evening] .page .text h4{color:var(--gold)}
 .text small{font-family:"Frank Ruhl Libre",serif;font-size:.66em;color:var(--soft);line-height:1.5}
 :root[lang=en] .text small{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;margin:.2em 0}
 .text b{color:#fff3d6;font-weight:700}
@@ -192,7 +255,7 @@ const T = {
     intro: "All the tefillos of holy Shabbos, in order and with full nikud, in Nusach Sefard, Ashkenaz or Edot HaMizrach. From lighting candles on Friday to Havdalah on Motzei Shabbos. Open a tefillah when you reach it, daven with a settled mind, and close it when you're done.",
     start: "Begin with candle lighting",
     foot: document.querySelector("[data-t=foot]").innerHTML,
-    nusach: "Nusach", size: "Text size", closeall: "Reset", close: "Close", other: "אידיש",
+    nusach: "Nusach", size: "Text size", font: "Hebrew font", page: "Page", cont: "Continue where you stopped:", closeall: "Reset", close: "Close", other: "אידיש",
     prayers: n => n === 1 ? "1 prayer" : n + " prayers",
     opening: (n, kb) => `Opening the ${n} siddur… ${kb} KB`,
     failed: "The prayers didn't load. Please refresh the page."
@@ -203,7 +266,7 @@ const T = {
     intro: "די גאנצע תפילות פון שבת קודש, אלעס לויטן סדר מיט נקודות, אין נוסח ספרד, אשכנז אדער עדות המזרח. פון ליכט בענטשן ערב שבת ביז הבדלה מוצאי שבת. עפנט א תפילה ווען איר האלט דארט, דאווענט מיט ישוב הדעת, און מאכט זי צו ווען איר זענט פארטיג.",
     start: "הייבט אן מיט ליכט בענטשן",
     foot: "דער נוסח התפילה איז גענומען פון ספריא׳ס <a href=\"https://www.sefaria.org/texts/Liturgy\" style=\"color:var(--gold)\">סידורים</a> (סידור ספרד, סידור אשכנז און סידור עדות המזרח), וואס זענען צוזאמגעשטעלט פון תורת אמת, דעת און סידור מצודה. מנהגים זענען נישט גלייך אפילו אין איין נוסח, טוט דעריבער ווי אין אייער אייגענעם סידור און ווי דער רב זאגט.",
-    nusach: "נוסח", size: "גרייס פון די אותיות", closeall: "צוריקשטעלן", close: "מאך צו", other: "English",
+    nusach: "נוסח", size: "גרייס", font: "שריפט", page: "בלאט", cont: "גייט ווייטער וואו איר האט געהאלטן:", closeall: "צוריקשטעלן", close: "מאך צו", other: "English",
     prayers: n => n === 1 ? "1 תפילה" : n + " תפילות",
     opening: (n, kb) => `מען עפנט דעם סידור ${n}… ${kb} KB`,
     failed: "די תפילות זענען נישט אראפגעקומען. ביטע לאדט איבער די בלאט."
@@ -234,6 +297,13 @@ try { lang = localStorage.getItem("menucha-lang") || lang; } catch (e) {}
 if (!T[lang]) lang = "yi";
 const EN = {"Additions for Motza'ei Shabbat": "Additions for Motzei Shabbos", "Akedah": "Akeidah", "Alenu": "Aleinu", "Amida": "Shemoneh Esrei", "Amidah": "Shemoneh Esrei", "Announcement of Fast": "Announcing a fast", "Arvit": "Maariv", "Atkenu Seudata": "Askinu Seudasa", "Atkinu": "Askinu Seudasa", "Atkinu Seudata": "Askinu Seudasa", "Av HaRachamim": "Av Harachamim", "B'raita d'Rabi Yishmael": "Baraisa of Rabbi Yishmael", "BaHaB Blessing": "Blessing for the BaHaB fasts", "Bar Mitzva": "Bar mitzvah", "Barukh She'amar": "Baruch She'amar", "Baruch Hashem": "Baruch Hashem Le'olam", "Benei Heichala": "Bnei Heichala", "Birkat HaChodesh": "Blessing the new month", "Blessing of New Month": "Blessing the new month", "Birkat Hamazon": "Birkas Hamazon", "Blessing of Children": "Blessing the children", "Blessing the Children": "Blessing the children", "Blessings of the Shema": "Shema and its blessings", "Shema & Blessings": "Shema and its blessings", "The Shema": "Shema and its blessings", "Blessings on Torah": "Birchos HaTorah", "Torah Blessings": "Birchos HaTorah", "Blessings on Torah Reading": "Blessings on the Torah reading", "Communal Prayers": "Prayers for the community", "Daytime Meal": "The daytime meal", "Eishet Chayil": "Eishes Chayil", "Eshet Chayil": "Eishes Chayil", "Eshet Hayil": "Eishes Chayil", "Elokai Neshama": "Elokai Neshamah", "First Meal": "The first meal", "Fourth Meal": "Melaveh Malkah", "HaGomel": "Birchas Hagomel", "Thanksgiving Blessing": "Birchas Hagomel", "Haftarah Blessings": "Haftarah blessings", "Hagbahah": "Hagbah", "Havdala": "Havdalah", "Incense Offering": "Pitum Haketores", "Pitum Haketoret": "Pitum Haketores", "Introductory Prayers": "Opening prayers", "Kabbalat Shabbat": "Kabbalas Shabbos", "Kaddish DeRabbanan": "Kaddish Derabbanan", "Kiddusha Rabba": "Daytime Kiddush", "Shabbat Day Kiddush": "Daytime Kiddush", "Shabbat Eve Kiddush": "Friday night Kiddush", "Lekha Dodi": "Lecha Dodi", "Lechem HaPanim": "Lechem Hapanim", "Magen Avot": "Magen Avos", "Melava Malka Zemirot": "Melaveh Malkah zemiros", "Mi Sheberach": "Mi Shebeirach", "Mizmor Shir L'Yom HaShabbat": "Mizmor Shir Leyom Hashabbos", "Mizmor Shir Chanukat Habayit": "Mizmor Shir Chanukas Habayis", "Morning Blessings": "Birchos Hashachar", "Morning blessings": "Birchos Hashachar", "Morning Prayer": "Morning prayers", "Motzaei Shabbat": "Motzei Shabbos", "Motzaei Shabbat Prayers": "Prayers for Motzei Shabbos", "Motzei Shabbat Songs": "Motzei Shabbos songs", "Musaf": "Mussaf", "Netilat Yadayim": "Netilas Yadayim", "Nishmat": "Nishmas", "Nishmat Kol Chai": "Nishmas", "Offerings": "Korbanos", "Korbanot": "Korbanos", "Order of Talit": "Tallis", "Tallit": "Tallis", "Pesukei D'Zimra": "Pesukei Dezimra", "Petichat Eliyahu": "Pasach Eliyahu", "Pirkei Avot": "Pirkei Avos", "Prayer for Deceased": "For the departed", "Prayer for Mother after Chilbirth": "For a mother after childbirth", "Prayer for Oleh": "For one called to the Torah", "Prayer for Sick": "For the sick", "Psalm 130 (Shabbat Shuva)": "Psalm 130 (Shabbos Shuvah)", "Psalms for Shabbat": "Psalms for Shabbos", "Returning Sefer to Aron": "Returning the Torah", "Ribon Kol HaOlamim": "Ribon Kol Ha'olamim", "Seder Tikunei Shabbat": "Seder Tikunei Shabbos", "Sefirat HaOmer": "Sefiras Ha'omer", "Seudah shlishit": "Shalosh Seudos", "Shabbat Chatan": "Shabbos chasan", "Shabbat Torah Reading": "Torah reading", "Torah Reading": "Torah reading", "Shacharit": "Shacharis", "Shalom Alekhem": "Shalom Aleichem", "Shirat HaYam": "Az Yashir", "Song of the Day": "Shir shel yom", "Songs for Shabbat": "Zemiros", "Zemirot": "Zemiros", "Zemirot for Shabbat Evening": "Zemiros", "Zemirot for Second Meal": "Zemiros", "Sovereignty of Heaven": "Accepting Heaven's kingship", "Tzidkatkhah Tzedek": "Tzidkas'cha", "Tzitzit": "Tzitzis", "Upon Entering Synagogue": "On entering shul", "Uva LeSion": "Uva Letziyon", "Uva Letzion": "Uva Letziyon", "Vay'chulu": "Vayechulu", "Zeved HaBat": "Zeved habas", "Kaddish Shalem": "Kaddish Shalem", "Hashem Malach": "Hashem Malach", "From candle lighting before sunset, through Kabbalat Shabbat and Maariv, to the Friday night meal.": "From candle lighting before sunset, through Kabbalas Shabbos and Maariv, to the Friday night meal.", "After nightfall on Saturday: Maariv with Atah Chonantanu, then Havdalah.": "After nightfall on Motzei Shabbos: Maariv with Atah Chonantanu, then Havdalah.", "After nightfall on Saturday: Maariv, then Havdalah.": "After nightfall on Motzei Shabbos: Maariv, then Havdalah.", "Grace after meals, with Retzei for Shabbos": "Bentching after the meal, with Retzei", "Grace after meals, with Retzei for Shabbat": "Bentching after the meal, with Retzei", "Song of Songs, read before Kabbalat Shabbat": "Shir Hashirim, before Kabbalas Shabbos", "The additional Amidah and what follows": "Shemoneh Esrei of Mussaf, and what follows", "Songs for the third meal": "Zemiros for Shalosh Seudos", "With Ashrei and Uva Letzion": "With Ashrei and Uva Letziyon", "Wine, spices and a braided candle": "Wine, besamim and a Havdalah candle", "Psalms, Lecha Dodi and Mizmor Shir": "Tehillim, Lecha Dodi and Mizmor Shir"};
 const tr = s => lang === "yi" ? (YI[s] || s) : (EN[s] || s);
+const SIZES = [{z: .85, px: 14, en: "Small", yi: "קליין"}, {z: 1, px: 18, en: "Normal", yi: "נארמאל"}, {z: 1.2, px: 23, en: "Large", yi: "גרויס"}, {z: 1.45, px: 28, en: "Extra large", yi: "גאר גרויס"}];
+const PAGES = [{id: "paper", en: "Paper", yi: "פאפיר"}, {id: "evening", en: "Evening", yi: "אוונט"}];
+const FONTS = [
+  {id: "classic", css: "'Frank Ruhl Libre'", en: "Classic", yi: "קלאסיש"},
+  {id: "sefardi", css: "'David Libre'", en: "Sephardi", yi: "ספרדיש"},
+  {id: "modern", css: "'Noto Serif Hebrew'", en: "Modern", yi: "מאדערן"}
+];
 const cache = {};
 let data = [], cur = "sefard", zoom = 1;
 try { cur = localStorage.getItem("menucha-nusach-v2") || cur; zoom = +localStorage.getItem("menucha-zoom") || zoom; } catch (e) {}
@@ -246,16 +316,35 @@ const note = l => l.replace(/<small>([\s\S]*?)<\/small>/g, (m, inner) => {
   const t = NOTES[inner.replace(/<[^>]+>/g, "").trim()];
   return t ? `<small>${esc(t[lang === "yi" ? 0 : 1])}</small>` : m;
 });
-const body = it => it.blocks.map(b => b.h
-  ? `<h4 class="l${b.lvl}">${b.he || b.h}</h4>`
-  : b.lines.map(l => `<p>${note(l)}</p>`).join("")).join("");
+const plain = s => s.replace(/<small>[\s\S]*?<\/small>/g, "").replace(/<[^>]+>/g, "").replace(/[\u0591-\u05C7]/g, "").replace(/\s+/g, " ").trim();
+const BA = "ברוך אתה";
+const endsBracha = l => { const t = plain(l), i = t.lastIndexOf(BA); return i >= 0 && t.length - i - BA.length <= 48; };
+const body = it => {
+  let alt = false, fresh = true, out = "";
+  for (const b of it.blocks) {
+    if (b.h) { if (!fresh) { alt = !alt; fresh = true; } out += `<h4 class="l${b.lvl}">${b.he || b.h}</h4>`; continue; }
+    for (const l of b.lines) {
+      out += `<p${alt ? ' class="alt"' : ""}>${note(l)}</p>`;
+      fresh = false;
+      if (endsBracha(l)) { alt = !alt; fresh = true; }
+    }
+  }
+  return out;
+};
 
 steps.innerHTML = `<div class="nusach" role="radiogroup" aria-label="Nusach">
   <span id="t-nusach"></span>${NUSACH.map(n => `<button type="button" role="radio" id="n-${n.id}" data-n="${n.id}" aria-checked="${n.id === cur}"><b class="n-en">${n.en}</b> <span class="he" lang="he">${n.he}</span></button>`).join("")}
 </div>
-<p class="loading" id="loading">Opening the siddur…</p>
-<div class="controls" role="group" aria-label="Reading controls"><span id="t-size"></span> <button id="smaller" dir="ltr" aria-label="Smaller text">A−</button><output id="pct" dir="ltr" aria-live="polite">100%</output><button id="bigger" dir="ltr" aria-label="Larger text">A+</button><button id="closeall"></button></div>`;
-const msg = document.getElementById("loading"), tabs = document.getElementById("tabs");
+<p class="loading" id="loading"><svg viewBox="0 0 34 40" aria-hidden="true"><rect x="6" y="16" width="7" height="22" rx="1" fill="#fbf6ee"/><rect x="21" y="16" width="7" height="22" rx="1" fill="#fbf6ee"/><path class="lf" d="M9.5 15 C6 11 8 6 9.5 2 C11 6 13 11 9.5 15Z" fill="#ffd166"/><path class="lf b" d="M24.5 15 C21 11 23 6 24.5 2 C26 6 28 11 24.5 15Z" fill="#ffd166"/></svg><span id="lt"></span></p>
+<button type="button" class="cont" id="cont"></button>
+`;
+document.body.insertAdjacentHTML("beforeend", `<button type="button" class="aa" id="aa" aria-expanded="false" aria-controls="aap"><span>א</span><span>א</span></button>
+<div class="aap" id="aap" hidden>
+<div class="controls" role="group" aria-label="Text size"><span id="t-size"></span>${SIZES.map(s => `<button type="button" class="sz" data-z="${s.z}" aria-pressed="false"><span style="font-size:${s.px}px">א</span></button>`).join("")}</div>
+<div class="controls" role="group" aria-label="Font"><span id="t-font"></span>${FONTS.map(f => `<button type="button" data-f="${f.id}" aria-pressed="false" style="font-family:${f.css}">${f.id}</button>`).join("")}</div>
+<div class="controls" role="group" aria-label="Page"><span id="t-page"></span>${PAGES.map(pg => `<button type="button" data-pg="${pg.id}" aria-pressed="false"><i class="sw ${pg.id}"></i>${pg.id}</button>`).join("")}</div>
+</div>`);
+const msg = document.getElementById("loading"), lt = document.getElementById("lt"), tabs = document.getElementById("tabs"), cont = document.getElementById("cont");
 const VIEWS = [
   {id: "erev", en: "Friday night", yi: "פרייטאג צו נאכטס", from: 0},
   {id: "morning", en: "Shabbos morning", yi: "שבת אינדערפרי", from: 1, keep: g => !["Mincha", "Seudah shlishit"].includes(g.en),
@@ -308,11 +397,11 @@ async function load(id) {
         const {done, value} = await reader.read();
         if (done) break;
         parts.push(value); got += value.length;
-        msg.textContent = T[lang].opening(lang === "yi" ? n.he : n.en, Math.round(got / 1024));
+        lt.textContent = T[lang].opening(lang === "yi" ? n.he : n.en, Math.round(got / 1024));
       }
       cache[id] = JSON.parse(await new Blob(parts).text());
     } catch (e) {
-      msg.textContent = T[lang].failed;
+      lt.textContent = T[lang].failed;
       return;
     }
   }
@@ -320,53 +409,283 @@ async function load(id) {
   msg.hidden = true;
   data = cache[id];
   render();
+  curItem = null; track();
+  showCont();
+  wake();
 }
 
 steps.addEventListener("click", e => {
   const b = e.target.closest("[data-n]");
   if (b && b.dataset.n !== cur) load(b.dataset.n);
 });
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const itemOf = k => { const [a, b, c] = k.split(".").map(Number); return data[a]?.groups[b]?.items[c]; };
+const fill = d => {
+  if (!d.dataset.k || d.dataset.done) return;
+  d.querySelector(".body").innerHTML = `<div class="page"><div class="text" lang="he">${body(itemOf(d.dataset.k))}</div></div><button class="close" type="button">${T[lang].close}</button>`;
+  d.dataset.done = 1;
+  nearEnd.observe(d.querySelector(".close"));
+};
+const nextOf = d => {
+  if (d.nextElementSibling) return {d: d.nextElementSibling};
+  let g = d.closest(".grp").nextElementSibling;
+  while (g && !g.matches(".grp")) g = g.nextElementSibling;
+  const k = g && kidsOf(g)[0];
+  return k ? {g, d: k} : null;
+};
+const nearEnd = new IntersectionObserver(es => es.forEach(en => {
+  if (!en.isIntersecting || en.boundingClientRect.top < 0) return;
+  const d = en.target.closest("details");
+  if (!d || !d.open || !main.contains(d)) return;
+  nearEnd.unobserve(en.target);
+  const nx = nextOf(d);
+  if (!nx || nx.d.open) return;
+  if (nx.g) nx.g.open = true;
+  fill(nx.d);
+  nx.d.open = true;
+}), {rootMargin: "0px 0px 450px 0px"});
+const kidsOf = g => g.querySelectorAll(":scope>.inner>details");
+let place = null;
+try { place = JSON.parse(localStorage.getItem("menucha-place3") || "null"); } catch (e) {}
+const savePlace = d => {
+  place = {n: cur, v: view, g: d.closest(".grp").id, k: d.dataset.k};
+  try { localStorage.setItem("menucha-place3", JSON.stringify(place)); } catch (e) {}
+};
+const nowEl = document.getElementById("now");
+let curItem = null;
+function track() {
+  const line = innerHeight * 0.32;
+  let found = null;
+  for (const d of main.querySelectorAll(".inner details[open]")) {
+    const r = d.getBoundingClientRect();
+    if (r.top <= line && r.bottom > line) { found = d; break; }
+  }
+  if (found === curItem) return;
+  curItem = found;
+  nowEl.classList.toggle("show", !!found);
+  if (!found) return;
+  const g = found.closest(".grp").querySelector(".gn").firstChild.textContent;
+  const it = found.querySelector("summary .en").firstChild.textContent;
+  nowEl.innerHTML = `<i>${esc(g)} ›</i><b>${esc(it)}</b>`;
+  savePlace(found);
+}
+let trackTick = false;
+addEventListener("scroll", () => { if (trackTick) return; trackTick = true; requestAnimationFrame(() => { track(); trackTick = false; }); }, {passive: true});
+nowEl.onclick = () => curItem?.querySelector("summary").scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block: "start"});
+let lock = null;
+const wake = async () => {
+  const reading = !!main.querySelector(".inner details[open]");
+  document.body.classList.toggle("reading", reading);
+  scene.classList.toggle("paused", reading || !sceneVisible);
+  try {
+    if (reading && !lock && document.visibilityState === "visible" && navigator.wakeLock) {
+      lock = await navigator.wakeLock.request("screen");
+      lock.addEventListener("release", () => { lock = null; });
+    } else if (!reading && lock) { await lock.release(); lock = null; }
+  } catch (e) { lock = null; }
+};
+document.addEventListener("visibilitychange", wake);
 main.addEventListener("toggle", e => {
   const d = e.target;
   if (d.matches(".grp")) {
-    const kids = d.querySelectorAll(".inner details");
-    if (d.open && kids.length === 1) kids[0].open = true;
+    const kids = kidsOf(d);
+    if (d.open && kids.length === 1) { fill(kids[0]); kids[0].open = true; }
     return;
   }
-  if (!d.open || d.dataset.done) return;
-  const [a, b, c] = d.dataset.k.split(".").map(Number);
-  d.querySelector(".body").innerHTML = `<div class="text" lang="he">${body(data[a].groups[b].items[c])}</div><button class="close" type="button">${T[lang].close}</button>`;
-  d.dataset.done = 1;
+  if (d.open) fill(d);
+  requestAnimationFrame(track);
+  wake();
 }, true);
+const ease = "cubic-bezier(.2,.7,.2,1)";
+const openSoft = d => {
+  if (d.matches(".grp")) { const kids = kidsOf(d); if (kids.length === 1) { fill(kids[0]); kids[0].open = true; } }
+  fill(d);
+  d.open = true;
+  if (reduce.matches) return;
+  const c = d.children[1], hgt = c.scrollHeight;
+  d.dataset.anim = 1;
+  c.animate([{height: "0px", opacity: 0}, {height: hgt + "px", opacity: 1}], {duration: Math.min(520, 260 + hgt / 6), easing: ease})
+    .finished.finally(() => delete d.dataset.anim);
+};
+const closeSoft = d => {
+  if (reduce.matches) { d.open = false; return; }
+  const c = d.children[1], hgt = c.offsetHeight;
+  d.dataset.anim = 1;
+  c.style.overflow = "hidden";
+  c.animate([{height: hgt + "px", opacity: 1}, {height: "0px", opacity: 0}], {duration: Math.min(420, 220 + hgt / 8), easing: ease})
+    .finished.finally(() => { d.open = false; c.style.overflow = ""; delete d.dataset.anim; });
+};
+main.addEventListener("click", e => {
+  const s = e.target.closest("summary");
+  if (!s || !main.contains(s)) return;
+  const d = s.parentElement;
+  e.preventDefault();
+  if (d.dataset.anim) return;
+  d.open ? closeSoft(d) : openSoft(d);
+});
+let switching = null;
+function switchView(v, then) {
+  if (!data.length || !VIEWS.some(x => x.id === v)) return;
+  if (v === view) { then && then(); return; }
+  view = v;
+  if (location.hash.slice(1) !== v) history.replaceState(null, "", "#" + v);
+  tabs.querySelectorAll("a").forEach(a => a.setAttribute("aria-selected", a.getAttribute("href") === "#" + v));
+  const pad = parseFloat(root.style.scrollPaddingTop) || 0;
+  const top = main.getBoundingClientRect().top + scrollY - pad;
+  const up = scrollY > top + 2;
+  const done = () => { wake(); showCont(); then && then(); };
+  if (reduce.matches) { render(); if (up) scrollTo(0, top); done(); return; }
+  switching?.cancel();
+  main.style.minHeight = main.offsetHeight + "px";
+  if (up) scrollTo({top, behavior: "smooth"});
+  switching = main.animate([{opacity: 1, transform: "none"}, {opacity: 0, transform: "translateY(6px)"}], {duration: 200, easing: "ease-in", fill: "forwards"});
+  switching.finished.then(() => {
+    render();
+    curItem = null; track();
+    switching.cancel(); switching = null;
+    main.animate([{opacity: 0, transform: "translateY(10px)"}, {opacity: 1, transform: "none"}], {duration: 380, easing: "cubic-bezier(.2,.7,.2,1)"});
+    setTimeout(() => { main.style.minHeight = ""; }, 400);
+    done();
+  }).catch(() => {});
+}
+tabs.addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (!a) return;
+  e.preventDefault();
+  switchView(a.getAttribute("href").slice(1));
+});
 const openTo = id => {
+  const go = () => {
+    const t = id && document.getElementById(id);
+    if (!t) return;
+    if (t.matches(".grp")) t.open = true;
+    t.scrollIntoView({behavior: reduce.matches ? "auto" : "smooth"});
+  };
   const v = hashView();
-  if (v && v !== view && data.length) { view = v; render(); }
-  const t = id && document.getElementById(id);
-  if (!t) return;
-  if (t.matches(".grp")) t.open = true;
-  t.scrollIntoView();
+  if (v && v !== view) switchView(v, go);
+  else go();
 };
 main.addEventListener("click", e => {
   if (!e.target.matches(".close")) return;
   const d = e.target.closest("details");
+  const before = d.getBoundingClientRect().bottom;
   d.open = false;
-  d.querySelector("summary").scrollIntoView({block: "nearest"});
+  const after = d.getBoundingClientRect().bottom;
+  scrollBy({top: after - before, behavior: "instant"});
+  const next = d.nextElementSibling || d.closest(".grp");
+  next?.animate([{boxShadow: "0 -2px 0 0 rgba(245,196,94,.55)"}, {boxShadow: "0 -2px 0 0 rgba(245,196,94,0)"}], {duration: 900, easing: "ease-out"});
+  requestAnimationFrame(track);
 });
 
+const szBtns = [...document.querySelectorAll(".sz")];
 const setZoom = z => {
-  zoom = Math.round(Math.min(1.6, Math.max(0.8, z)) * 10) / 10;
+  zoom = SIZES.reduce((a, s) => Math.abs(s.z - z) < Math.abs(a - z) ? s.z : a, 1);
   root.style.setProperty("--z", zoom);
-  document.getElementById("pct").textContent = Math.round(zoom * 100) + "%";
+  szBtns.forEach(b => b.setAttribute("aria-pressed", +b.dataset.z === zoom));
   try { localStorage.setItem("menucha-zoom", zoom); } catch (e) {}
 };
 setZoom(zoom);
-document.getElementById("smaller").onclick = () => setZoom(zoom - 0.1);
-document.getElementById("bigger").onclick = () => setZoom(zoom + 0.1);
-document.getElementById("closeall").onclick = () => {
-  setZoom(1);
-  main.querySelectorAll("details[open]").forEach(d => d.open = false);
-  scrollTo(0, 0);
+szBtns.forEach(b => b.onclick = () => setZoom(+b.dataset.z));
+const aa = document.getElementById("aa"), aap = document.getElementById("aap");
+const placePanel = () => {
+  const r = aa.getBoundingClientRect(), pw = aap.offsetWidth, ph = aap.offsetHeight, vw = innerWidth, vh = innerHeight;
+  const left = r.left + r.width / 2 < vw / 2 ? r.left : r.right - pw;
+  aap.style.left = Math.max(8, Math.min(vw - pw - 8, left)) + "px";
+  aap.style.top = (r.top - ph - 10 > 8 ? r.top - ph - 10 : Math.min(vh - ph - 8, r.bottom + 10)) + "px";
 };
+const togglePanel = open => { aap.hidden = !open; aa.setAttribute("aria-expanded", open); if (open) placePanel(); };
+const putAa = (x, y) => {
+  const s = aa.offsetWidth;
+  x = Math.max(6, Math.min(innerWidth - s - 6, x));
+  y = Math.max(6, Math.min(innerHeight - s - 6, y));
+  aa.classList.add("moved");
+  Object.assign(aa.style, {left: x + "px", top: y + "px"});
+  return {x, y};
+};
+let aaPos = null, drag = null, dragged = false;
+try { aaPos = JSON.parse(localStorage.getItem("menucha-aa") || "null"); } catch (e) {}
+if (aaPos) putAa(aaPos.fx * innerWidth, aaPos.fy * innerHeight);
+aa.addEventListener("pointerdown", e => {
+  const r = aa.getBoundingClientRect();
+  drag = {id: e.pointerId, dx: e.clientX - r.left, dy: e.clientY - r.top, sx: e.clientX, sy: e.clientY};
+  dragged = false;
+});
+aa.addEventListener("pointermove", e => {
+  if (!drag || e.pointerId !== drag.id) return;
+  if (!dragged && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
+  if (!dragged) { dragged = true; aa.setPointerCapture(e.pointerId); aa.classList.add("drag"); togglePanel(false); }
+  putAa(e.clientX - drag.dx, e.clientY - drag.dy);
+});
+const endDrag = () => {
+  if (!drag) return;
+  drag = null;
+  aa.classList.remove("drag");
+  if (dragged) {
+    const r = aa.getBoundingClientRect();
+    aaPos = {fx: r.left / innerWidth, fy: r.top / innerHeight};
+    try { localStorage.setItem("menucha-aa", JSON.stringify(aaPos)); } catch (e) {}
+  }
+};
+aa.addEventListener("pointerup", endDrag);
+aa.addEventListener("pointercancel", endDrag);
+addEventListener("resize", () => { if (aaPos) putAa(aaPos.fx * innerWidth, aaPos.fy * innerHeight); if (!aap.hidden) placePanel(); });
+aa.onclick = e => { e.stopPropagation(); if (dragged) { dragged = false; return; } togglePanel(aap.hidden); };
+document.addEventListener("click", e => { if (!aap.hidden && !aap.contains(e.target)) togglePanel(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !aap.hidden) { togglePanel(false); aa.focus(); } });
+const fontBtns = [...document.querySelectorAll("[data-f]")];
+let font = "classic";
+try { font = localStorage.getItem("menucha-font") || font; } catch (e) {}
+const setFont = f => {
+  const F = FONTS.find(x => x.id === f) || FONTS[0];
+  font = F.id;
+  root.style.setProperty("--hf", F.css);
+  fontBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.f === font));
+  try { localStorage.setItem("menucha-font", font); } catch (e) {}
+};
+fontBtns.forEach(b => b.onclick = () => setFont(b.dataset.f));
+const pageBtns = [...document.querySelectorAll("[data-pg]")];
+let pageLook = "paper";
+try { pageLook = localStorage.getItem("menucha-page") || pageLook; } catch (e) {}
+const setPage = v => {
+  pageLook = PAGES.some(x => x.id === v) ? v : "paper";
+  root.dataset.page = pageLook;
+  pageBtns.forEach(b => b.setAttribute("aria-pressed", b.dataset.pg === pageLook));
+  try { localStorage.setItem("menucha-page", pageLook); } catch (e) {}
+};
+pageBtns.forEach(b => b.onclick = () => setPage(b.dataset.pg));
+setPage(pageLook);
+setFont(font);
+const scene = document.getElementById("scene");
+let sceneVisible = true;
+new IntersectionObserver(es => { sceneVisible = es[0].isIntersecting; wake(); }).observe(scene);
+let ticking = false;
+addEventListener("scroll", () => {
+  if (ticking || reduce.matches || !sceneVisible) return;
+  ticking = true;
+  requestAnimationFrame(() => { scene.style.transform = `translateY(${Math.min(scrollY, 900) * 0.12}px)`; ticking = false; });
+}, {passive: true});
+const placeName = () => {
+  if (!place || place.n !== cur || !data.length) return "";
+  const it = itemOf(place.k);
+  return it ? (lang === "yi" ? (it.he || it.en) : tr(it.en)) : "";
+};
+function showCont() {
+  const nm = placeName();
+  cont.classList.toggle("show", !!nm);
+  if (nm) cont.innerHTML = `${T[lang].cont} <b>${esc(nm)}</b>`;
+}
+cont.onclick = () => {
+  if (!place) return;
+  const target = () => {
+    const g = document.getElementById(place.g);
+    const d = main.querySelector(`details[data-k="${place.k}"]`);
+    if (!g || !d) return;
+    g.open = true; fill(d); d.open = true;
+    d.querySelector("summary").scrollIntoView({behavior: reduce.matches ? "auto" : "smooth", block: "start"});
+  };
+  switchView(place.v, () => setTimeout(target, 60));
+};
+
 
 function setLang(l) {
   lang = l;
@@ -376,11 +695,19 @@ function setLang(l) {
   document.querySelectorAll("[data-t]").forEach(e => e.innerHTML = T[l][e.dataset.t]);
   document.getElementById("t-nusach").textContent = T[l].nusach;
   document.getElementById("t-size").textContent = T[l].size;
-  document.getElementById("closeall").textContent = T[l].closeall;
+  szBtns.forEach(b => b.setAttribute("aria-label", SIZES.find(s => s.z === +b.dataset.z)[l]));
+  szBtns.forEach(b => b.title = SIZES.find(s => s.z === +b.dataset.z)[l]);
+  aa.setAttribute("aria-label", l === "yi" ? "גרייס און שריפט" : "Text size and font");
+  curItem = null; track();
+  document.getElementById("t-font").textContent = T[l].font;
+  fontBtns.forEach(b => b.textContent = FONTS.find(f => f.id === b.dataset.f)[l]);
+  document.getElementById("t-page").textContent = T[l].page;
+  pageBtns.forEach(b => { b.lastChild.textContent = PAGES.find(x => x.id === b.dataset.pg)[l]; });
   document.getElementById("lang").textContent = T[l].other;
   document.querySelectorAll(".n-en").forEach(e => e.hidden = l === "yi");
   document.querySelectorAll(".nusach .he").forEach(e => e.hidden = l !== "yi");
-  if (data.length) render();
+  if (data.length) { render(); wake(); }
+  showCont();
 }
 document.getElementById("lang").onclick = () => setLang(lang === "yi" ? "en" : "yi");
 setLang(lang);
