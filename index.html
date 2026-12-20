@@ -280,6 +280,16 @@ footer .he{color:var(--gold);font-size:26px}
 <span class="he">שבת שלום</span>
 </div></footer>
 
+<script>
+/* Vercel visit counter: only on the real site, not the preview or local testing */
+(function () {
+  var host = location.hostname;
+  if (!host || /claude|localhost|127\.0\.0\.1|usercontent/.test(host)) return;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insights/script.js";
+  document.head.appendChild(s);
+})();
+</script>
 <script src="scenes.js"></script>
 <script src="hebcal.min.js" async id="hebcal-js"></script>
 <script>
